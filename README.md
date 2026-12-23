@@ -6,6 +6,8 @@ Paste a rental agreement, gym contract or terms of service. The clauses that ten
 
 ## The problem
 
+Since getting my own home, I end up reading one document after another, from vendor contracts to guarantee and warranty certificates for different products and services. I don't want to lose out on a service because I missed something in the small print, or be let down on what I was promised.
+
 A contract gives every clause the same weight on the page. The line about keeping the garden tidy looks just like the line that signs you up for another eleven months. People are asked to sign before they know which lines deserve their time.
 
 **Why a summary isn't enough.** A summary replaces the contract with someone else's version of it. You sign the original, so you still need to find the exact line, check its wording and raise it with the other side. A summary can also drop a condition or get a clause wrong, and you can't see that without going back to the full text.
@@ -63,7 +65,11 @@ The original 17 tests and 27 new regression checks cover the seven synthetic per
 
 ## What it can't do
 
-**This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents. For anything big, ask someone qualified.
+**This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
+
+**Warranties and vendor contracts are still a gap.** They're part of why I built this, but the first version covers rental, gym and subscription terms. In a quick check with made-up lines, it flagged 1 of 12 typical warranty conditions and 3 of 12 vendor contract lines. It misses wording such as "the warranty is void if repaired by anyone else" and "any change in design will be charged extra".
+
+For anything big, ask someone qualified.
 
 ## Run it
 
@@ -77,5 +83,6 @@ Each clause is one entry in `engine.js`, with its pattern, its meaning, its ques
 
 ## What I'd add next
 
+- Warranty and vendor contract wording: what voids the cover, what's excluded, and what you must do to claim
 - Comparing a renewal with last year's contract
 - Reading PDFs
