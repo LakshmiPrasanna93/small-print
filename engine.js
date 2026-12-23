@@ -67,12 +67,15 @@
     return DENIED_AFTER.test(rest) && !KEPT_AFTER.test(rest);
   }
 
+  // Any of these means "fully refundable" may not be the whole story, so keep the ordinary deposit warning.
+  const DEPOSIT_LIMIT = /\b(?:deduct\w*|withh[eo]ld\w*|forfeit\w*|except\w*|unless|subject to|less|minus|net of|after|if|once|only|provided|not|never|no longer|cannot)\b|n[’']t\b/i;
+
   // The clause as we should present it, or null. One plain statement outweighs any number of unclear ones.
   function match(clause, text) {
     const hits = [...text.matchAll(new RegExp(clause.re.source, 'gi'))];
     if (!hits.length) return null;
     if (hits.some((m) => !negated(clause, text, m.index, m.index + m[0].length))) {
-      if (clause.id === 'deposit' && /\bfully refundable\b/i.test(text) && !/\b(?:deduct|withhold|forfeit|except|unless|subject to)\w*/i.test(text)) return {
+      if (clause.id === 'deposit' && /\bfully refundable\b/i.test(text) && !DEPOSIT_LIMIT.test(text)) return {
         ...clause, level: 1, plain: 'The wording says the deposit is fully refundable. Check refund timing and any conditions elsewhere.',
       };
       return clause;
@@ -106,10 +109,13 @@
   }
 
   const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10, eleven: 11, twelve: 12, fifteen: 15, thirty: 30, sixty: 60, ninety: 90 };
+  // The pattern can catch only the end of a longer number: "forty-five days", "1.5 months", "30 to 60 days".
+  const PART_OF_NUMBER = /(?:\b(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred(?: and)?)[- ]|\d[.,–-]|\d\s+(?:-|–|to|or|and)\s+)$/i;
   function facts(s) {
     const money = [...s.matchAll(/(?:₹|\bRs\.?|\b(?:INR|USD|EUR|GBP)|[$£€])\s?\d+(?:[,.]\d+)*/gi)].map((m) => m[0]);
     const percent = [...s.matchAll(/\d+(?:\.\d+)?\s?(?:%|per ?cent)/gi)].map((m) => m[0]);
     const time = [...s.matchAll(new RegExp('\\b(\\d+|' + Object.keys(WORDS).join('|') + ')\\s?(?:\\(\\w+\\)\\s?)?[- ]?(?:calendar |working |business )?(hour|day|week|month|year)s?\\b', 'gi'))]
+      .filter((m) => !PART_OF_NUMBER.test(s.slice(0, m.index)))
       .map((m) => ({ text: m[0], n: WORDS[m[1].toLowerCase()] || Number(m[1]), unit: m[2].toLowerCase() }));
     return { money, percent, time };
   }
@@ -153,7 +159,7 @@
   const DURATION = '(\\b(?:\\d+|' + Object.keys(WORDS).join('|') + ')\\s*(?:\\(\\w+\\)\\s*)?[- ]?(?:(?:calendar|working|business)\\s+)?(?:hours?|days?|weeks?|months?|years?)\\b)';
   const NOTICE_PATTERNS = [
     new RegExp(DURATION + '[’\']?s?\\s+(?:(?:prior|advance|written|calendar)\\s+)*notice\\b', 'gi'),
-    new RegExp('\\bnotice(?:\\s+period)?(?:\\s+(?:is|must be|shall be|will be|must|shall)\\s+(?:given|provided|received|submitted))?(?:\\s+in\\s+writing)?\\s*(?:(?:of|is|at least|not less than|no less than|no later than)\\s+)?' + DURATION, 'gi'),
+    new RegExp('\\bnotice(?:\\s+period)?(?:\\s+(?:is|must be|shall be|will be|must|shall)\\s+(?:given|provided|received|submitted))?(?:\\s+in\\s+writing)?\\s*(?:(?:of|is)\\s+)?(?:(?:at least|not less than|no less than|no later than)\\s+)?' + DURATION, 'gi'),
     new RegExp('\\b(?:cancel\\w*|terminat\\w*|stop\\w*|opt out)\\b[^.;]{0,85}?' + DURATION + '\\s+(?:before|prior to|beforehand|in advance)\\b', 'gi'),
   ];
   function noticeDetails(found) {
@@ -168,6 +174,7 @@
         for (const m of f.text.matchAll(re)) {
           const raw = m[1];
           if (!raw) continue;
+          if (PART_OF_NUMBER.test(f.text.slice(0, m.index + m[0].lastIndexOf(raw)))) { unclear = true; linked = true; continue; }
           const number = raw.match(/^\d+|^[a-z]+/i)?.[0];
           const unit = raw.match(/(hour|day|week|month|year)s?$/i)?.[1].toLowerCase();
           const n = number && (WORDS[number.toLowerCase()] || Number(number));

@@ -57,9 +57,9 @@ It was matching the words "automatically renew" and ignoring the "not". Now, whe
 
 The initial synthetic live-prototype challenge surfaced a deadline extraction bug, missed risks, misleading missing-clause messages and weak handling of unusual inputs. In particular, the calculator chose 12 months from a renewal clause even though the notice period was 60 days.
 
-The revised local build links durations to explicit notice wording, abstains on conflicting or unsupported durations, asks for confirmation of the applicable provision, and displays the original clause. It warns about possible incomplete or unsupported inputs, distinguishes uncertain wording, and broadens selected risk patterns. It still does not recover arbitrary OCR errors, translate documents, understand every paraphrase or resolve contradictory terms.
+The revised version links durations to explicit notice wording, abstains on conflicting or unsupported durations, asks for confirmation of the applicable provision, and displays the original clause. It warns about possible incomplete or unsupported inputs, distinguishes uncertain wording, and broadens selected risk patterns. It still does not recover arbitrary OCR errors, translate documents, understand every paraphrase or resolve contradictory terms.
 
-The original 17 tests and 25 new regression checks cover the seven synthetic personas, fifteen edge cases, and UI controller safeguards. The seven persona fixtures now highlight all 27 selected risk-bearing lines (previously 16/27 in the live-prototype challenge). This is a **development regression result**, not accuracy measured on a separate held-out dataset, legal validity, or human usability. The UI-controller tests use a fake DOM; browser layout and integration should be checked after deployment.
+The original 17 tests and 27 new regression checks cover the seven synthetic personas, fifteen edge cases, UI controller safeguards, and two misreadings found in review: a deposit that is "never fully refundable" described as refundable, and "forty-five days" read as five. The seven persona fixtures now highlight all 27 selected risk-bearing lines (previously 16/27 in the live-prototype challenge). This is a **development regression result**, not accuracy measured on a separate held-out dataset, legal validity, or human usability. The UI-controller tests use a fake DOM, so they don't cover browser layout.
 
 ## What it can't do
 
@@ -67,7 +67,7 @@ The original 17 tests and 25 new regression checks cover the seven synthetic per
 
 ## Run it
 
-Open `index.html`. For the 42 tests, with Node 18 or later:
+Open `index.html`. For the 44 tests, with Node 18 or later:
 
 ```bash
 node --test

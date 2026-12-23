@@ -126,6 +126,23 @@ test('additional notice variants and conservative abstention',()=>{
   assert.equal(P.lastDay('2027-04-01',{n:1,unit:'hour'}),null);
 });
 
+test('a partly recognised number never becomes a deadline',()=>{
+  for(const d of ['forty-five days','twenty-one days','one hundred and five days','1.5 months','30 to 60 days','30-60 days']) {
+    const r=P.read(`The tenant must give ${d} notice.`);
+    assert.equal(r.notice,null,d); assert.notEqual(r.noticeStatus,'none',d); assert.deepEqual(r.noticeCandidates,[],d);
+  }
+  assert.deepEqual(P.facts('Payable within forty-five days.').time,[]);
+  assert.equal(P.read('Written notice of at least thirty (30) days is required.').notice.n,30);
+  assert.equal(P.read('Notice of not less than 60 days is required.').notice.n,60);
+});
+test('a limited or denied refund is never described as fully refundable',()=>{
+  const deposit=(t)=>P.read(t).found[0].clauses.find(c=>c.id==='deposit');
+  assert.match(deposit('The security deposit is fully refundable.').plain,/fully refundable/);
+  for(const t of ['The deposit is never fully refundable.','The deposit is not fully refundable.','The deposit isn’t fully refundable.','The deposit is fully refundable less the cost of painting.','The deposit is fully refundable after damages are taken out.']) {
+    assert.doesNotMatch(deposit(t).plain,/fully refundable/,t); assert.equal(deposit(t).level,2,t);
+  }
+});
+
 // Exercise the actual inline UI controller with a minimal fake DOM. This is not a browser
 // layout/accessibility test, but it tests the rendered output and user events with no extra dependencies.
 function controller() {
