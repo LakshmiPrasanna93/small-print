@@ -17,6 +17,14 @@ test('finds each kind of clause in ordinary contract wording', () => {
     liability: 'The company shall not be liable for any loss.',
     repairs: 'All repairs up to Rs. 3,000 shall be borne by the tenant.',
     data: 'We may share your personal information with our partners.',
+    recurring: 'Your card will be charged $12 each month thereafter.',
+    fixedfee: 'A resort fee of $50 is payable on arrival.',
+    payment: 'The client will pay 60 days after acceptance.',
+    ip: 'The contractor assigns intellectual property to the client.',
+    repayment: 'The employee must repay training costs.',
+    restriction: 'The employee may not work for any competitor.',
+    retention: 'Customer data is deleted after termination.',
+    reference: 'The charges are set out in a separate pricing policy.',
     disputes: 'Disputes will be settled by arbitration.',
   };
   for (const [id, text] of Object.entries(samples)) assert.ok(ids(text).includes(id), `${id}: ${ids(text)}`);
@@ -99,6 +107,14 @@ test('every kind of clause has a negated form that gets neutral wording', () => 
     ['liability', 'The tenant shall not be liable for ordinary wear and tear.'],
     ['repairs', 'The tenant is not required to carry out repairs.'],
     ['data', 'We will never share your personal information with third parties.'],
+    ['recurring', 'Your card will not be charged after the trial.'],
+    ['fixedfee', 'No resort fee is payable on arrival.'],
+    ['payment', 'The client will not pay 60 days after acceptance.'],
+    ['ip', 'The contractor does not assign any intellectual property.'],
+    ['repayment', 'The employee does not repay training costs.'],
+    ['restriction', 'No non-compete restriction applies.'],
+    ['retention', 'Customer data is not deleted after termination.'],
+    ['reference', 'No terms in Schedule B apply.'],
     ['disputes', 'Disputes will not be settled by arbitration.'],
   ];
   assert.deepStrictEqual(cases.map(([id]) => id), P.CLAUSES.map((c) => c.id));
