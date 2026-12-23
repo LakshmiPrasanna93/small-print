@@ -63,3 +63,87 @@ test('asks each question once, most serious first', () => {
 test('empty text is safe', () => {
   assert.deepStrictEqual(P.read('').found, []);
 });
+
+const clause = (t, id) => P.read(t).found.flatMap((f) => f.clauses).find((c) => c.id === id);
+const unsure = (cases) => { for (const [id, t] of cases) assert.strictEqual(clause(t, id)?.unsure, true, `should be unclear (${id}): ${t}`); };
+const stated = (cases) => { for (const [id, t] of cases) { const c = clause(t, id); assert.ok(c && !c.unsure, `should be stated (${id}): ${t}`); } };
+
+test('regression: "will not automatically renew" is not read as a renewal', () => {
+  const t = 'This agreement will not automatically renew.';
+  const c = clause(t, 'renewal');
+  assert.strictEqual(c.unsure, true);
+  assert.doesNotMatch(c.plain, /signed up again/);
+  assert.notStrictEqual(c.name, 'Renews by itself');
+  assert.ok(P.read(t).found[0].level < 3);
+  assert.doesNotMatch(JSON.stringify(P.questions(P.read(t))), /Renews by itself/);
+});
+test('regression: "no early termination fee" is not read as a fee', () => {
+  const t = 'No early termination fee applies.';
+  const c = clause(t, 'early');
+  assert.strictEqual(c.unsure, true);
+  assert.doesNotMatch(c.plain, /There’s a price/);
+  assert.notStrictEqual(c.name, 'Charge for leaving early');
+  assert.ok(P.read(t).found[0].level < 3);
+});
+test('every kind of clause has a negated form that gets neutral wording', () => {
+  const cases = [
+    ['renewal', 'Under no circumstances will this agreement automatically renew.'],
+    ['lockin', 'There is no lock-in period.'],
+    ['early', 'You may leave without paying a cancellation fee.'],
+    ['increase', 'The rent shall not increase during the term.'],
+    ['deposit', 'No security deposit is required.'],
+    ['late', 'Any delay in payment will not attract interest.'],
+    ['notice', 'You do not need to give 30 days’ notice.'],
+    ['theyend', 'The owner may not enter without prior notice.'],
+    ['nonrefund', 'The deposit will not be forfeited.'],
+    ['liability', 'The tenant shall not be liable for ordinary wear and tear.'],
+    ['repairs', 'The tenant is not required to carry out repairs.'],
+    ['data', 'We will never share your personal information with third parties.'],
+    ['disputes', 'Disputes will not be settled by arbitration.'],
+  ];
+  assert.deepStrictEqual(cases.map(([id]) => id), P.CLAUSES.map((c) => c.id));
+  unsure(cases);
+});
+test('catches a negative that comes later, or further away', () => {
+  unsure([
+    ['early', 'An early termination fee does not apply.'],
+    ['early', 'The early termination fee of $200.50 will not be charged.'],
+    ['early', 'Cancellation fee: none.'],
+    ['early', 'Early termination fees no longer apply.'],
+    ['renewal', 'It is not intended that this agreement will automatically renew.'],
+    ['early', 'We waive the early termination fee.'],
+    ['early', 'No customer will be charged an early termination fee.'],
+    ['early', 'No deposit, late fee or early termination fee applies.'],
+    ['renewal', 'This agreement won’t automatically renew.'],
+    ['renewal', 'This agreement will not, under any circumstances, automatically renew.'],
+    ['renewal', 'This agreement will not automatically renew unless both parties agree.'],
+    ['renewal', 'Automatic renewal is not permitted.'],
+  ]);
+});
+test('a negative about something else does not soften a real clause', () => {
+  stated([
+    ['renewal', 'If you do not cancel, this agreement will automatically renew.'],
+    ['renewal', 'If no notice is given, this agreement automatically renews.'],
+    ['renewal', 'If you do not cancel we automatically renew your plan.'],
+    ['renewal', 'Members who do not cancel are automatically renewed.'],
+    ['early', 'The booking is not refundable and an early termination fee applies.'],
+    ['early', 'You may not leave without paying an early termination fee.'],
+    ['early', 'The early termination fee is not refundable.'],
+    ['early', 'The early termination fee will not be waived.'],
+    ['early', 'No early termination fee applies in month one, but an early termination fee of $200 applies after that.'],
+    ['lockin', 'There shall be a lock-in period of six months, during which the tenant may not vacate.'],
+    ['increase', 'The rent will increase by not less than 5%.'],
+    ['deposit', 'The tenant of flat No. 4 shall pay a deposit.'],
+    ['liability', 'The company shall not be liable for any loss.'],
+    ['theyend', 'The owner may inspect the premises without prior notice.'],
+  ]);
+});
+test('a notice period that is ruled out does not reach the date calculator', () => {
+  assert.strictEqual(P.read('You do not need to give 30 days’ notice.').notice, null);
+  assert.strictEqual(P.read('The tenant may not leave without giving 30 days’ notice.').notice.n, 30);
+  assert.strictEqual(P.read('Either party shall give not less than 60 days’ notice.').notice.n, 60);
+});
+test('asks about the plain statement when another line is unclear', () => {
+  const q = P.questions(P.read('No deposit is needed for parking. The tenant shall pay a deposit.'));
+  assert.deepStrictEqual(q.map((x) => x.name), ['Deposit']);
+});
