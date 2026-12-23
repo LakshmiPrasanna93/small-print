@@ -16,7 +16,7 @@ A contract gives every clause the same weight on the page. The line about keepin
 
 ## What it finds
 
-Thirteen kinds of clause, including:
+Twenty-one types of keyword-based flag, including:
 
 - Contracts that renew by themselves
 - Lock-in periods and charges for leaving early
@@ -24,10 +24,12 @@ Thirteen kinds of clause, including:
 - "At any time", "without notice" and "sole discretion"
 - Deposits, late fees and money you won't get back
 - Repairs that are on you
+- Trial-to-paid billing and additional fees
+- Other selected patterns, including repayment, intellectual property, data deletion and references to external terms. These are exploratory flags, not full coverage of employment or business contracts.
 
-For each one you get what it means in plain words, and a question to ask before you sign. It also points out what the contract doesn't mention, such as how to leave.
+For each one you get what it means in plain words, and a question to ask before you sign. It also suggests possible gaps to verify in the pasted text; a missing pattern is not proof that the contract omits a term.
 
-If there's a notice period, enter the end date and it works out **the last day you can give notice**.
+If it recognises a single explicit calendar notice period, it quotes the original wording and asks you to confirm that it applies to you. Enter the verified end or renewal date for a **calendar estimate**, not a legal deadline. If the wording is ambiguous or includes unsupported units (e.g. business days or hours), the calculator abstains.
 
 ## Choices I made
 
@@ -51,13 +53,21 @@ It was matching the words "automatically renew" and ignoring the "not". Now, whe
 - Miss a negation that's worded unusually or sits in a different sentence, such as "Clause 6 does not apply."
 - Mark a real cost as unclear, such as "Failing to cancel will not stop this agreement from automatically renewing."
 
+## Persona and edge-case regression
+
+The initial synthetic live-prototype challenge surfaced a deadline extraction bug, missed risks, misleading missing-clause messages and weak handling of unusual inputs. In particular, the calculator chose 12 months from a renewal clause even though the notice period was 60 days.
+
+The revised version links durations to explicit notice wording, abstains on conflicting or unsupported durations, asks for confirmation of the applicable provision, and displays the original clause. It warns about possible incomplete or unsupported inputs, distinguishes uncertain wording, and broadens selected risk patterns. It still does not recover arbitrary OCR errors, translate documents, understand every paraphrase or resolve contradictory terms.
+
+The original 17 tests and 27 new regression checks cover the seven synthetic personas, fifteen edge cases, UI controller safeguards, and two misreadings found in review: a deposit that is "never fully refundable" described as refundable, and "forty-five days" read as five. The seven persona fixtures now highlight all 27 selected risk-bearing lines (previously 16/27 in the live-prototype challenge). This is a **development regression result**, not accuracy measured on a separate held-out dataset, legal validity, or human usability. The UI-controller tests use a fake DOM, so they don't cover browser layout.
+
 ## What it can't do
 
-**This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "Nothing stood out" doesn't mean the contract is safe. For anything big, ask someone qualified.
+**This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents. For anything big, ask someone qualified.
 
 ## Run it
 
-Open `index.html`. For the 17 tests, with Node 18 or later:
+Open `index.html`. For the 44 tests, with Node 18 or later:
 
 ```bash
 node --test
