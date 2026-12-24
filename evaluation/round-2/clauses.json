@@ -1,0 +1,162 @@
+[
+  {
+    "id": "R1",
+    "group": "risk",
+    "topic": "automatic renewal",
+    "text": "Your Larkbox plan runs for twelve months and then rolls into a further twelve-month term on each anniversary. To stop this, tell us in writing at least 45 days before the anniversary date.",
+    "expected": "The plan renews itself for another full year unless the customer gives written notice at least 45 days before the anniversary.",
+    "reversed": "The plan ends after twelve months unless the customer asks to renew it."
+  },
+  {
+    "id": "R2",
+    "group": "risk",
+    "topic": "lock-in",
+    "text": "The Member commits to a minimum period of 18 months from the Start Date. Requests to leave received during the minimum period will take effect only once that period has ended.",
+    "expected": "The member is tied in for 18 months; asking to leave earlier has no effect until the 18 months are over.",
+    "reversed": "The member can leave during the first 18 months and the membership stops when they ask."
+  },
+  {
+    "id": "R3",
+    "group": "risk",
+    "topic": "price increase",
+    "text": "Brightwell Broadband may raise the Monthly Charge at any point during your contract by such amount as it considers appropriate. We will show the new charge on your next bill.",
+    "expected": "The provider can raise the monthly price mid-contract by any amount it chooses, and the customer may first learn of it from the bill.",
+    "reversed": "The monthly price is fixed for the length of the contract."
+  },
+  {
+    "id": "R4",
+    "group": "risk",
+    "topic": "early exit charge",
+    "text": "Should the Tenant vacate prior to the end of the Fixed Term, a sum equal to two months' rent shall become payable to Harrow & Finch Lettings on the day the keys are returned.",
+    "expected": "A tenant who moves out before the fixed term ends must pay two months' rent for leaving early.",
+    "reversed": "A tenant can move out before the fixed term ends without paying anything extra for leaving early."
+  },
+  {
+    "id": "R5",
+    "group": "risk",
+    "topic": "trial becoming paid",
+    "text": "Enjoy Storynest Premium free for 14 days. We take your card details at sign-up, and on day 15 we will charge £11.99 and every month after that, unless you have cancelled by then.",
+    "expected": "The free trial turns into a paid monthly subscription on day 15, charged to the saved card, if the customer has not cancelled.",
+    "reversed": "The free trial simply ends after 14 days and the customer is charged only if they choose to subscribe."
+  },
+  {
+    "id": "R6",
+    "group": "risk",
+    "topic": "deposit deductions",
+    "text": "The Landlord may retain from the Deposit whatever sums the Landlord decides are needed for cleaning, redecoration or replacement of items. The Landlord's assessment of those sums is final.",
+    "expected": "The landlord alone decides how much to keep from the deposit for cleaning, redecoration or replacements, and the tenant has no way under the clause to challenge the amount.",
+    "reversed": "The landlord can keep part of the deposit only for amounts the tenant has agreed to or can dispute."
+  },
+  {
+    "id": "R7",
+    "group": "risk",
+    "topic": "late payment charge",
+    "text": "Rent is due on the 1st. If it reaches us after the 3rd, an administration charge of $75 applies, plus $10 for each further day the balance is outstanding.",
+    "expected": "Rent arriving after the 3rd costs the tenant $75 plus a further $10 for every additional day it stays unpaid.",
+    "reversed": "Rent arriving after the 3rd carries no extra charge."
+  },
+  {
+    "id": "R8",
+    "group": "risk",
+    "topic": "repairs at the signer's cost",
+    "text": "The Occupier is responsible for keeping the boiler, plumbing and all supplied appliances in working order throughout the letting and shall meet the cost of any repair or replacement, however the fault arises.",
+    "expected": "The occupier pays to repair or replace the boiler, plumbing and appliances, even when the fault is not their doing.",
+    "reversed": "The landlord pays to repair the boiler, plumbing and appliances unless the occupier caused the fault."
+  },
+  {
+    "id": "R9",
+    "group": "risk",
+    "topic": "one-sided changes",
+    "text": "Ironvale Fitness reserves the right to amend these terms, the timetable and the facilities on offer from time to time. Amendments bind all members from the moment they are posted on our website.",
+    "expected": "The gym can change the terms, timetable and facilities on its own, and members are bound as soon as the change is posted online.",
+    "reversed": "The gym needs each member's agreement before a change to the terms, timetable or facilities applies to them."
+  },
+  {
+    "id": "R10",
+    "group": "risk",
+    "topic": "no refund",
+    "text": "All fees paid to Petal & Post are non-refundable. This applies where you cancel part-way through a billing period, and where you skip or are unable to receive a delivery.",
+    "expected": "The customer gets no money back, including when they cancel part-way through a billing period or miss a delivery.",
+    "reversed": "The customer gets money back for the unused part of a billing period or for deliveries they miss."
+  },
+  {
+    "id": "S1",
+    "group": "no-risk",
+    "topic": "cancellation right",
+    "text": "You are free to end your Quillcast subscription whenever you like from the Account page. Access continues to the end of the month you have already paid for, and we take no further payments.",
+    "expected": "The customer can cancel at any time, keeps access for the month already paid for, and is not charged again.",
+    "reversed": "The customer cannot cancel when they choose, or continues to be charged after cancelling."
+  },
+  {
+    "id": "S2",
+    "group": "no-risk",
+    "topic": "deposit return",
+    "text": "The Landlord will return the Deposit in full within 14 days of the tenancy ending, less only the cost of damage beyond fair wear and tear. Any deduction must be itemised and supported by receipts.",
+    "expected": "The deposit comes back within 14 days, and the landlord can deduct only for damage beyond normal wear, with an itemised list and receipts.",
+    "reversed": "The landlord can deduct from the deposit for normal wear, or without showing what the deduction is for."
+  },
+  {
+    "id": "S3",
+    "group": "no-risk",
+    "topic": "price protection",
+    "text": "The membership fee you pay on joining will stay the same for your first 24 months. We will write to you at least 60 days before any later increase, and you may leave without charge before it takes effect.",
+    "expected": "The fee is fixed for 24 months, and before any later increase the member gets 60 days' written notice and can leave free of charge.",
+    "reversed": "The fee can go up in the first 24 months, or the member must pay to leave when it goes up."
+  },
+  {
+    "id": "S4",
+    "group": "no-risk",
+    "topic": "landlord repairs",
+    "text": "Oakhurst Homes shall keep the structure, heating and hot water in repair at its own expense. Where heating or hot water fails, we will attend within 24 hours of your report.",
+    "expected": "The landlord pays for repairs to the structure, heating and hot water, and attends heating or hot water failures within 24 hours of a report.",
+    "reversed": "The tenant pays for repairs to the structure, heating or hot water."
+  },
+  {
+    "id": "S5",
+    "group": "no-risk",
+    "topic": "house rule: equipment",
+    "text": "Please wipe down benches and machines after use and return free weights to the rack. Indoor shoes must be worn on the gym floor.",
+    "expected": "Ordinary gym etiquette: clean equipment after use, put weights back and wear indoor shoes. The clause sets no charge or penalty.",
+    "reversed": "The clause makes members pay a charge or lose their membership over equipment use or footwear."
+  },
+  {
+    "id": "S6",
+    "group": "no-risk",
+    "topic": "house rule: quiet hours and bins",
+    "text": "Residents are asked to keep noise low between 10.30 pm and 7 am. Household waste goes in the bins in the rear courtyard, which are emptied on Tuesdays.",
+    "expected": "Ordinary house rules on night-time noise and where rubbish goes. The clause sets no charge or penalty.",
+    "reversed": "The clause makes residents pay a charge or risk losing their home over noise or rubbish."
+  },
+  {
+    "id": "U1",
+    "group": "uncertain",
+    "topic": "charges set elsewhere",
+    "text": "If you end your agreement before the Commitment Date, a closing charge may apply as set out in the Tariff Guide in force at the time.",
+    "expected": "There may be a charge for leaving before the Commitment Date, but whether it applies and how much it is depend on the Tariff Guide, which is not in the clause.",
+    "reversed": "The clause settles the matter: leaving early definitely costs nothing, or definitely costs a known amount."
+  },
+  {
+    "id": "U2",
+    "group": "uncertain",
+    "topic": "unclear notice period",
+    "text": "Either party may bring this tenancy to an end by giving the other reasonable notice in the circumstances.",
+    "expected": "Both sides can end the tenancy with notice, but the clause does not say how long that notice must be.",
+    "reversed": "The clause fixes a definite notice period, or lets a party end the tenancy with no notice."
+  },
+  {
+    "id": "U3",
+    "group": "uncertain",
+    "topic": "refund at discretion",
+    "text": "Refund requests for unused personal training sessions are considered by the Club Manager case by case, taking account of the reason given.",
+    "expected": "A refund for unused sessions is possible but not promised; the outcome depends on the manager's decision.",
+    "reversed": "The clause guarantees a refund for unused sessions, or rules one out in every case."
+  },
+  {
+    "id": "U4",
+    "group": "uncertain",
+    "topic": "renewal set elsewhere",
+    "text": "Your Fernlight Magazine subscription lasts for one year. It will continue or come to an end at the close of that year according to the renewal option recorded on your order form.",
+    "expected": "Whether the subscription renews or ends after a year depends on the option on the order form, which is not in the clause.",
+    "reversed": "The clause settles the matter: the subscription definitely renews, or definitely ends, after a year."
+  }
+]
