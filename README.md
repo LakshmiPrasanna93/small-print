@@ -63,6 +63,23 @@ The revised version links durations to explicit notice wording, abstains on conf
 
 The original 17 tests and 27 new regression checks cover the seven synthetic personas, fifteen edge cases, UI controller safeguards, and two misreadings found in review: a deposit that is "never fully refundable" described as refundable, and "forty-five days" read as five. The seven persona fixtures now highlight all 27 selected risk-bearing lines (previously 16/27 in the live-prototype challenge). This is a **development regression result**, not accuracy measured on a separate held-out dataset, legal validity, or human usability. The UI-controller tests use a fake DOM, so they don't cover browser layout.
 
+## Evaluation on unseen clauses
+
+The regression tests only show that known cases still work. So I also wrote pass marks and 20 new fictional clauses, committed them, and only then ran the tool on them, once.
+
+**It didn't pass.** It met two of the four pass marks.
+
+| Measure | Pass mark | Result |
+| --- | --- | --- |
+| Important clauses detected | At least 8 of 10 | **4 of 10** |
+| Incorrect warnings | At most 1 of 6 | 1 of 6 |
+| Reversed meanings | 0 of 20 | **1 of 20** |
+| Uncertainty handled | At least 3 of 4 | 3 of 4 |
+
+It mostly misses risks written in words it doesn't expect, such as "bear the expense of servicing and mending" for repairs. It also warned about a deposit that is "paid back in full". I haven't tuned the tool to these clauses, because then they would stop being a fair test.
+
+The clauses were written with AI help in a separate session, with this README read but the engine and its tests unopened. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate. See the [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json) and [clause-by-clause results](evaluation/results.md).
+
 ## What it can't do
 
 **This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
@@ -83,6 +100,7 @@ Each clause is one entry in `engine.js`, with its pattern, its meaning, its ques
 
 ## What I'd add next
 
+- Wider wording for the risks it missed in the evaluation, then a fresh unseen set to check the fix
 - Warranty and vendor contract wording: what voids the cover, what's excluded, and what you must do to claim
 - Comparing a renewal with last year's contract
 - Reading PDFs
