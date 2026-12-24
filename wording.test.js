@@ -126,3 +126,21 @@ test('notice they give you is not presented as notice you give', () => {
   assert.equal(r.found[0].clauses[0].name, 'Notice they give you');
   assert.equal(r.notice, null);
 });
+
+const second = Object.fromEntries(require('./evaluation/round-2/clauses.json').map((c) => [c.id, c]));
+test('second evaluation: every risk clause is flagged on its topic', () => {
+  const expected = { R1: 'renewal', R2: 'lockin', R3: 'increase', R4: 'early', R5: 'recurring', R6: 'deposit', R7: 'late', R8: 'repairs', R9: 'theyend', R10: 'nonrefund' };
+  for (const [id, topic] of Object.entries(expected)) assert.ok(flags(second[id].text).some((c) => c.id === topic && !c.unsure), id);
+});
+test('second evaluation: protective clauses raise no risk', () => {
+  for (const id of ['S1', 'S3', 'S4', 'S5', 'S6']) assert.deepEqual(flags(second[id].text).filter((c) => !c.unsure), [], id);
+  assert.match(flags(second.S2.text)[0].plain, /you get the deposit back, minus/);
+});
+test('second evaluation: an answer left to someone else is marked unclear', () => {
+  assert.match(flags(second.U1.text).find((c) => c.id === 'early').plain, /leaves open/);
+  for (const [id, topic] of [['U2', 'notice'], ['U3', 'nonrefund'], ['U4', 'renewal']]) {
+    const found = flags(second[id].text);
+    assert.deepEqual(found.map((c) => [c.id, c.unsure]), [[topic, true]], id);
+    assert.match(found[0].plain, /doesn’t settle/);
+  }
+});

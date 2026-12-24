@@ -49,6 +49,6 @@ No risk clause was flagged only as unclear, and no no-risk clause got an "unclea
 
 ## What happens next
 
-The engine hasn't been changed in response. Once a fix uses these clauses they become regression tests, and showing that the fix generalises needs a new unseen set, ideally written by someone else.
+These results are from before any fix. The engine was then changed in response, so these clauses are now regression tests. The fix was checked on [a second unseen set](round-2/results.md).
 
-To see the raw output, run `node evaluation/run.js`.
+To see this raw output, check out `1e1f2fa` and run the engine on `clauses.json`. `node evaluation/run.js` shows what the current engine says.
