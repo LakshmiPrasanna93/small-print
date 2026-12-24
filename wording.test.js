@@ -144,3 +144,48 @@ test('second evaluation: an answer left to someone else is marked unclear', () =
     assert.match(found[0].plain, /doesn’t settle/);
   }
 });
+
+const only = (t, id) => flags(t).find((c) => c.id === id);
+test('an exception is quoted, and the question is about the exception', () => {
+  // Reported from the live demo: the charge was found but the exception wasn't mentioned.
+  const c = only('The member must pay two months’ rent for leaving early unless the keys are returned.', 'early');
+  assert.match(c.plain, /has an exception: “unless the keys are returned”/);
+  assert.match(c.ask, /“unless the keys are returned”\. What exactly counts/);
+  assert.doesNotMatch(c.ask, /fall the longer I stay/);
+  assert.equal(c.level, 3);
+});
+test('quotes the condition for any kind of clause, wherever it sits in the line', () => {
+  const cases = [
+    ['renewal', 'Unless you cancel by 1 June, the plan automatically renews.', 'Unless you cancel by 1 June'],
+    ['early', 'Unless the keys, the fobs and the permits are returned, an early termination fee applies.', 'Unless the keys, the fobs and the permits are returned'],
+    ['repairs', 'The tenant pays for all repairs, except those caused by fair wear and tear.', 'except those caused by fair wear and tear'],
+    ['nonrefund', 'Fees are non-refundable save where the law says otherwise.', 'save where the law says otherwise'],
+    ['increase', 'The rent will increase by 5% each year, provided that the index has risen.', 'provided that the index has risen'],
+    ['deposit', 'The deposit is kept only if the flat is damaged.', 'only if the flat is damaged'],
+    ['late', 'If a payment bounces, Tidewell Leisure will add a late fee of £25.', 'If a payment bounces'],
+    ['early', 'An early termination fee applies where the member leaves in the first year.', 'where the member leaves in the first year'],
+    ['repairs', '4. Unless otherwise agreed, all repairs shall be borne by the tenant.', 'Unless otherwise agreed'],
+  ];
+  for (const [id, t, words] of cases) {
+    const c = only(t, id);
+    assert.equal(c?.condition, words, t);
+    assert.ok(c.plain.includes(`“${words}”`) && c.ask.includes(`“${words}”`), t);
+  }
+});
+test('an unclear line also quotes its condition, without claiming a risk', () => {
+  const c = only('This plan will not automatically renew unless both parties agree.', 'renewal');
+  assert.equal(c.unsure, true);
+  assert.match(c.plain, /turns on this condition: “unless both parties agree”/);
+  assert.doesNotMatch(c.plain, /signed up again/);
+});
+test('does not invent a condition', () => {
+  for (const [id, t] of [['nonrefund', 'The fee is non-refundable even if you never attend.'], ['theyend', 'The services provided by the club may change at any time.'], ['deposit', 'Exceptional damage is taken from the deposit.'], ['early', 'An early termination fee applies.']]) {
+    assert.equal(only(t, id).condition, undefined, t);
+  }
+});
+test('each condition gets its own question, and none is asked twice', () => {
+  const q = P.questions(P.read('An early termination fee applies unless the keys are returned.\nAn early termination fee applies unless you are ill.\nAn early termination fee applies unless you are ill.'));
+  assert.equal(q.length, 2);
+  assert.match(q[0].ask, /keys are returned/);
+  assert.match(q[1].ask, /you are ill/);
+});

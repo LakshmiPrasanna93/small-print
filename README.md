@@ -37,6 +37,7 @@ If it recognises a single explicit calendar notice period, it quotes the origina
 
 - **Size shows importance.** Contracts hide things by making everything look the same, so this does the opposite.
 - **Every flag comes with a question.** Knowing a clause is bad doesn't help much if you don't know what to say about it.
+- **Conditions are quoted, not interpreted.** "You must pay two months' rent for leaving early unless the keys are returned" isn't only a charge. The tool quotes "unless the keys are returned" and makes the question about that: what counts, who decides and what proof you'd need. It uses the contract's own words, because the exact wording decides whether you pay.
 - **Your contract stays on your device.** Nothing is uploaded, because contracts are full of names, addresses and amounts.
 
 ## Where it got it wrong
@@ -69,16 +70,18 @@ The regression tests only show that known cases still work. So I also set pass m
 
 **It hasn't passed.** All four marks are needed.
 
-| Measure | Pass mark | Round 1, original engine | Round 2, after the first fix | Round 3, current engine |
+| Measure | Pass mark | Round 1, original engine | Round 2, after the first fix | Round 3, after the second fix |
 | --- | --- | --- | --- | --- |
 | Important clauses detected | At least 8 of 10 | 4 of 10 | 7 of 10 | 6 of 10 |
 | Incorrect warnings | At most 1 of 6 | 1 of 6 | 1 of 6 | 1 of 6 |
 | Reversed meanings | 0 of 20 | 1 of 20 | 1 of 20 | 1 of 20 |
 | Uncertainty handled | At least 3 of 4 | 3 of 4 | 1 of 4 | 0 of 4 |
 
-- **What got better.** Each round uses different clauses, so the fair comparison is on the same set. On the round 3 clauses, the original engine finds 3 of 10 risks and the current one finds 6.
+- **What got better.** Each round uses different clauses, so the fair comparison is on the same set. On the round 3 clauses, the original engine finds 3 of 10 risks and the version tested finds 6.
 - **What didn't.** It misses clauses that leave the answer open, such as "subject to fair use". It also told a tenant they must give notice when the clause said the landlord must.
 - **What I take from it.** Adding more wording helps, but each new set brings phrasing it hasn't seen. Passing probably needs something that works out who must do what, not a longer list of patterns.
+
+**These results are for earlier versions.** Since round 3, the tool also quotes the exception or condition in a line. That change hasn't been tested on unseen clauses.
 
 The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate.
 
@@ -94,7 +97,7 @@ For anything big, ask someone qualified.
 
 ## Run it
 
-Open `index.html`. For the 54 tests, with Node 18 or later:
+Open `index.html`. For the 60 tests, with Node 18 or later:
 
 ```bash
 node --test
