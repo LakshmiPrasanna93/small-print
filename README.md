@@ -63,6 +63,25 @@ The revised version links durations to explicit notice wording, abstains on conf
 
 The original 17 tests and 27 new regression checks cover the seven synthetic personas, fifteen edge cases, UI controller safeguards, and two misreadings found in review: a deposit that is "never fully refundable" described as refundable, and "forty-five days" read as five. The seven persona fixtures now highlight all 27 selected risk-bearing lines (previously 16/27 in the live-prototype challenge). This is a **development regression result**, not accuracy measured on a separate held-out dataset, legal validity, or human usability. The UI-controller tests use a fake DOM, so they don't cover browser layout.
 
+## Evaluation on unseen clauses
+
+The regression tests only show that known cases still work. So I also set pass marks, wrote 20 new fictional clauses, committed both, and only then ran the tool on them, once. After fixing what it got wrong, I did the same again with 20 different clauses.
+
+**It hasn't passed yet.** All four marks are needed.
+
+| Measure | Pass mark | Round 1, original engine | Round 2, after the first fix |
+| --- | --- | --- | --- |
+| Important clauses detected | At least 8 of 10 | 4 of 10 | 7 of 10 |
+| Incorrect warnings | At most 1 of 6 | 1 of 6 | 1 of 6 |
+| Reversed meanings | 0 of 20 | 1 of 20 | 1 of 20 |
+| Uncertainty handled | At least 3 of 4 | 3 of 4 | 1 of 4 |
+
+The rounds use different clauses, so the fair comparison is on the round 2 set: the original engine finds 3 of its 10 risks and the fixed one finds 7. The fix also had its own mistakes. It read "the keys are returned" as money being returned, and so missed a two-month charge for leaving early.
+
+I've since fixed what round 2 found. Both sets are now regression tests, so **the current version hasn't been evaluated on unseen clauses**. That needs a third set, ideally written by someone else.
+
+The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate. Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json), [results](evaluation/results.md). Round 2: [criteria](evaluation/round-2/criteria.md), [clauses](evaluation/round-2/clauses.json), [results](evaluation/round-2/results.md).
+
 ## What it can't do
 
 **This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
@@ -73,16 +92,17 @@ For anything big, ask someone qualified.
 
 ## Run it
 
-Open `index.html`. For the 44 tests, with Node 18 or later:
+Open `index.html`. For the 54 tests, with Node 18 or later:
 
 ```bash
 node --test
 ```
 
-Each clause is one entry in `engine.js`, with its pattern, its meaning, its question and the topic used when the line is unclear. The example agreement is made up.
+Each clause is one entry in `engine.js`, with its pattern, its meaning, its question and the topic used when the line is unclear. Less standard wordings for the same clause sit in `ALSO`, just below. The example agreement is made up.
 
 ## What I'd add next
 
+- A third unseen set, written by someone else, to check the current version
 - Warranty and vendor contract wording: what voids the cover, what's excluded, and what you must do to claim
 - Comparing a renewal with last year's contract
 - Reading PDFs
