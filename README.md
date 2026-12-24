@@ -16,6 +16,15 @@ A contract gives every clause the same weight on the page. The line about keepin
 
 **How I'd know it works.** People should find the costly clauses faster than in the plain contract, and understand them at least as well. Speed alone isn't a win if they come away with the wrong meaning. The [usability test plan](usability-test.md) compares the two versions. It hasn't been run yet, so there are no results to report.
 
+## How it was made
+
+| | |
+|---|---|
+| **My contribution** | The problem comes from my own paperwork. I caught it reading clauses backwards, and asked for the evaluation on unseen clauses. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **None.** It matches wording with rules, and your contract stays on your device. |
+| **Evidence and docs** | [Three evaluations on unseen clauses](#evaluation-on-unseen-clauses), none passed · [usability test plan](usability-test.md), not run yet · regression tests. No PRD. |
+
 ## What it finds
 
 Twenty-one types of keyword-based flag, including:
