@@ -160,6 +160,12 @@ test('E07 literal HTML remains escaped in document UI',()=>{
   assert.match(c.get('doc').innerHTML,/&lt;h1&gt;Contract&lt;\/h1&gt;/); assert.match(c.get('doc').innerHTML,/&lt;b&gt;No refunds.&lt;\/b&gt;/);
   assert.doesNotMatch(c.get('doc').innerHTML,/<h1>Contract/);
 });
+test('UI: a quoted condition is escaped, because it comes from the pasted text',()=>{
+  const c=controller();c.paste('An early termination fee applies unless <img src=x onerror=alert(1)> is agreed.');
+  c.get('doc').onclick({target:{closest:()=>({dataset:{i:'0'}})}});
+  const side=c.get('side').innerHTML;
+  assert.match(side,/has an exception: “unless &lt;img/);assert.doesNotMatch(side,/<img/);
+});
 test('E14 blank, whitespace only input displays an inline error',()=>{
   const c=controller();c.paste('   \n \t');assert.equal(c.get('input-error').hidden,false);assert.equal(c.get('text').attrs['aria-invalid'],'true');assert.equal(c.get('view').hidden,true);
 });

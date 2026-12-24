@@ -46,4 +46,4 @@ The original engine (`13eaa15`) was run on this set for comparison. It isn't par
 - **Uncertain clauses are beyond it.** It recognises particular phrases for "it depends", and none of these four used them.
 - **More wording is unlikely to be enough.** Two rounds of fixes still left it short on each new set, because it matches words and doesn't work out who must do what.
 
-The engine hasn't been changed since this run, so these results describe the current version.
+The engine has changed since this run: it now also quotes the exception or condition in a line. These results describe the version before that change.
