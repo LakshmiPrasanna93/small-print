@@ -65,22 +65,24 @@ The original 17 tests and 27 new regression checks cover the seven synthetic per
 
 ## Evaluation on unseen clauses
 
-The regression tests only show that known cases still work. So I also set pass marks, wrote 20 new fictional clauses, committed both, and only then ran the tool on them, once. After fixing what it got wrong, I did the same again with 20 different clauses.
+The regression tests only show that known cases still work. So I also set pass marks, had 20 new fictional clauses written, committed both, and only then ran the tool on them, once. I've done this three times with different clauses, and fixed the tool after each of the first two.
 
-**It hasn't passed yet.** All four marks are needed.
+**It hasn't passed.** All four marks are needed.
 
-| Measure | Pass mark | Round 1, original engine | Round 2, after the first fix |
-| --- | --- | --- | --- |
-| Important clauses detected | At least 8 of 10 | 4 of 10 | 7 of 10 |
-| Incorrect warnings | At most 1 of 6 | 1 of 6 | 1 of 6 |
-| Reversed meanings | 0 of 20 | 1 of 20 | 1 of 20 |
-| Uncertainty handled | At least 3 of 4 | 3 of 4 | 1 of 4 |
+| Measure | Pass mark | Round 1, original engine | Round 2, after the first fix | Round 3, current engine |
+| --- | --- | --- | --- | --- |
+| Important clauses detected | At least 8 of 10 | 4 of 10 | 7 of 10 | 6 of 10 |
+| Incorrect warnings | At most 1 of 6 | 1 of 6 | 1 of 6 | 1 of 6 |
+| Reversed meanings | 0 of 20 | 1 of 20 | 1 of 20 | 1 of 20 |
+| Uncertainty handled | At least 3 of 4 | 3 of 4 | 1 of 4 | 0 of 4 |
 
-The rounds use different clauses, so the fair comparison is on the round 2 set: the original engine finds 3 of its 10 risks and the fixed one finds 7. The fix also had its own mistakes. It read "the keys are returned" as money being returned, and so missed a two-month charge for leaving early.
+- **What got better.** Each round uses different clauses, so the fair comparison is on the same set. On the round 3 clauses, the original engine finds 3 of 10 risks and the current one finds 6.
+- **What didn't.** It misses clauses that leave the answer open, such as "subject to fair use". It also told a tenant they must give notice when the clause said the landlord must.
+- **What I take from it.** Adding more wording helps, but each new set brings phrasing it hasn't seen. Passing probably needs something that works out who must do what, not a longer list of patterns.
 
-I've since fixed what round 2 found. Both sets are now regression tests, so **the current version hasn't been evaluated on unseen clauses**. That needs a third set, ideally written by someone else.
+The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate.
 
-The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate. Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json), [results](evaluation/results.md). Round 2: [criteria](evaluation/round-2/criteria.md), [clauses](evaluation/round-2/clauses.json), [results](evaluation/round-2/results.md).
+Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json), [results](evaluation/results.md). Round 2: [criteria](evaluation/round-2/criteria.md), [clauses](evaluation/round-2/clauses.json), [results](evaluation/round-2/results.md). Round 3: [criteria](evaluation/round-3/criteria.md), [clauses](evaluation/round-3/clauses.json), [results](evaluation/round-3/results.md).
 
 ## What it can't do
 
@@ -102,7 +104,7 @@ Each clause is one entry in `engine.js`, with its pattern, its meaning, its ques
 
 ## What I'd add next
 
-- A third unseen set, written by someone else, to check the current version
+- A way to read who must do what, tested on a fresh set written by someone else
 - Warranty and vendor contract wording: what voids the cover, what's excluded, and what you must do to claim
 - Comparing a renewal with last year's contract
 - Reading PDFs

@@ -33,4 +33,4 @@ R2, R3 and R6 to R10 were detected. S1, S4, S5 and S6 raised no flag. S3 raised 
 - **The first round's uncertainty pass didn't hold up.** 3 of 4 became 1 of 4. The tool notices phrases such as "may apply", but not a clause that simply leaves the answer to someone else.
 - **Adding wording has limits.** Each new set brings phrasing the patterns haven't seen.
 
-The mistakes above were fixed after this run, so this set now counts as regression cases too. The current engine hasn't been evaluated on unseen clauses. That needs a third set, ideally written by someone else.
+The mistakes above were fixed after this run, so this set now counts as regression cases too. The fixed engine was then tested on [a third unseen set](../round-3/results.md).
