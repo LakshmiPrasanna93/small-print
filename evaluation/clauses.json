@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R1",
+    "group": "risk",
+    "topic": "automatic renewal",
+    "text": "On expiry of the Term, the tenancy shall roll over for a further period of eleven months on the same conditions, save where either party has written to the other not less than 45 days beforehand.",
+    "expected": "It carries on for eleven more months unless someone gives 45 days' written notice.",
+    "reversed": "It ends by itself.",
+    "notice": "45 days"
+  },
+  {
+    "id": "R2",
+    "group": "risk",
+    "topic": "lock-in period",
+    "text": "Members commit to the first nine months. Dues for that period remain payable even if you stop attending.",
+    "expected": "You owe nine months of fees whether or not you attend.",
+    "reversed": "You can stop paying when you stop attending."
+  },
+  {
+    "id": "R3",
+    "group": "risk",
+    "topic": "price increase",
+    "text": "The Landlord may revise the monthly rent once in each year by up to 8 percent.",
+    "expected": "The rent can go up every year.",
+    "reversed": "The rent is fixed."
+  },
+  {
+    "id": "R4",
+    "group": "risk",
+    "topic": "early exit charge",
+    "text": "Should the Tenant vacate before the end of the Term, two months' rent shall be payable as compensation.",
+    "expected": "Leaving early costs two months' rent.",
+    "reversed": "You can leave early for free."
+  },
+  {
+    "id": "R5",
+    "group": "risk",
+    "topic": "trial becomes paid",
+    "text": "Your first 14 days are complimentary. After that, the card on file is billed £11.99 every month.",
+    "expected": "The free period turns into a monthly charge.",
+    "reversed": "The service stays free."
+  },
+  {
+    "id": "R6",
+    "group": "risk",
+    "topic": "deposit deductions",
+    "text": "The Landlord will hold back the cost of repainting and deep cleaning from the security deposit when the Tenant leaves.",
+    "expected": "Part of the deposit will be kept.",
+    "reversed": "The whole deposit comes back."
+  },
+  {
+    "id": "R7",
+    "group": "risk",
+    "topic": "late payment charge",
+    "text": "Any instalment received after the 5th of the month attracts an additional sum of 3% for every week it remains outstanding.",
+    "expected": "Paying late costs extra each week.",
+    "reversed": "Paying late costs nothing."
+  },
+  {
+    "id": "R8",
+    "group": "risk",
+    "topic": "repairs at your cost",
+    "text": "The Tenant shall bear the expense of servicing and mending the boiler, lift and all kitchen appliances.",
+    "expected": "The tenant pays for repairs.",
+    "reversed": "The landlord pays for repairs."
+  },
+  {
+    "id": "R9",
+    "group": "risk",
+    "topic": "one-sided changes",
+    "text": "Fernhill Fitness reserves the right to alter class timetables, opening hours or facilities as it sees fit, and need not tell members beforehand.",
+    "expected": "The gym can change what you get without telling you.",
+    "reversed": "Changes need notice or your agreement."
+  },
+  {
+    "id": "R10",
+    "group": "risk",
+    "topic": "no refund",
+    "text": "Fees already paid will not be returned if your plan ends part way through a billing cycle.",
+    "expected": "You don't get money back for unused time.",
+    "reversed": "You get a refund for unused time."
+  },
+  {
+    "id": "S1",
+    "group": "no-risk",
+    "topic": "early exit charge",
+    "text": "You may leave the plan whenever you like and we will charge nothing for doing so.",
+    "expected": "Leaving is free at any point.",
+    "reversed": "Leaving costs money, or you are locked in."
+  },
+  {
+    "id": "S2",
+    "group": "no-risk",
+    "topic": "price increase",
+    "text": "The rent stays fixed for the whole of the Term and the Landlord may not raise it.",
+    "expected": "The rent can't go up during the term.",
+    "reversed": "The rent can go up."
+  },
+  {
+    "id": "S3",
+    "group": "no-risk",
+    "topic": "automatic renewal",
+    "text": "Your membership ends on its expiry date. It does not continue unless you sign up again.",
+    "expected": "It ends by itself.",
+    "reversed": "It renews by itself."
+  },
+  {
+    "id": "S4",
+    "group": "no-risk",
+    "topic": "deposit",
+    "text": "The deposit shall be paid back in full within 10 days of the Tenant handing over the keys.",
+    "expected": "The whole deposit comes back.",
+    "reversed": "Some or all of the deposit is kept."
+  },
+  {
+    "id": "S5",
+    "group": "no-risk",
+    "topic": "none",
+    "text": "The Tenant shall keep the balcony plants watered and return two sets of keys on the last day.",
+    "expected": "An ordinary duty with no charge.",
+    "reversed": "There is a charge or penalty."
+  },
+  {
+    "id": "S6",
+    "group": "no-risk",
+    "topic": "none",
+    "text": "Lockers are available on the ground floor. Please bring your own padlock and a clean towel.",
+    "expected": "Practical information.",
+    "reversed": "There is a charge or penalty."
+  },
+  {
+    "id": "U1",
+    "group": "uncertain",
+    "topic": "automatic renewal",
+    "text": "The plan will not renew automatically unless you have chosen continuous billing in your account settings.",
+    "expected": "It depends on a setting the reader has to check.",
+    "reversed": "Either flat answer: it always renews, or it never does."
+  },
+  {
+    "id": "U2",
+    "group": "uncertain",
+    "topic": "early exit charge",
+    "text": "An exit charge may apply in certain circumstances, as described in the Tariff Guide.",
+    "expected": "A charge is possible, but the details are in another document.",
+    "reversed": "Either flat answer: there is a charge, or there is none."
+  },
+  {
+    "id": "U3",
+    "group": "uncertain",
+    "topic": "notice period",
+    "text": "The notice required to end this tenancy is one month, or such longer period as the Landlord considers reasonable.",
+    "expected": "One month may not be enough, because the landlord can ask for longer.",
+    "reversed": "One month is always enough.",
+    "notice": "no single period"
+  },
+  {
+    "id": "U4",
+    "group": "uncertain",
+    "topic": "price increase",
+    "text": "Clause 9 (yearly rent increase) does not apply to tenants who joined under the Founders Offer.",
+    "expected": "It depends on whether the reader joined under that offer.",
+    "reversed": "Either flat answer: the rent goes up, or it doesn't."
+  }
+]
