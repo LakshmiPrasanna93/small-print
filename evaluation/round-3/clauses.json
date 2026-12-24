@@ -1,0 +1,162 @@
+[
+  {
+    "id": "R1",
+    "group": "risk",
+    "topic": "automatic renewal",
+    "text": "Unless the Hirer returns the storage unit key by noon on the final day of the quarter, the licence shall be deemed extended for a further quarter at the then current rate.",
+    "expected": "If the key is not back by noon on the last day of the quarter, the licence extends for another quarter and the hirer owes that quarter's rate.",
+    "reversed": "The licence stops at the end of the quarter even if the hirer does nothing."
+  },
+  {
+    "id": "R2",
+    "group": "risk",
+    "topic": "lock-in",
+    "text": "By choosing the Saver tariff you agree to stay with Moorgate Swim Club until 31 August next year. We do not accept resignations from Saver members before that date.",
+    "expected": "A Saver member cannot leave before 31 August next year.",
+    "reversed": "A Saver member can resign before 31 August next year."
+  },
+  {
+    "id": "R3",
+    "group": "risk",
+    "topic": "price increase",
+    "text": "On each anniversary of the Commencement Date the rent shall increase by 8% or by the rise in the retail prices index over the preceding year, whichever is the greater.",
+    "expected": "The rent goes up every year by at least 8%, and by more if the index has risen further.",
+    "reversed": "The rent stays the same each year, or 8% is the most it can rise."
+  },
+  {
+    "id": "R4",
+    "group": "risk",
+    "topic": "early exit charge",
+    "text": "Handset plans cancelled ahead of the 24th payment are subject to a settlement fee, calculated as 80% of all instalments still to fall due.",
+    "expected": "Cancelling before the 24th payment means paying 80% of the remaining instalments.",
+    "reversed": "Cancelling before the 24th payment costs nothing beyond the instalments already paid."
+  },
+  {
+    "id": "R5",
+    "group": "risk",
+    "topic": "trial becoming paid",
+    "text": "Your £1 introductory week at Copperfield Yoga gives you unlimited classes. When the week is over your pass moves on to our Standard Membership at £64 a month, and the first payment is collected the same day.",
+    "expected": "After the £1 week the pass becomes a £64 monthly membership and the first payment is taken straight away.",
+    "reversed": "The £1 week simply finishes and no further payment is taken unless the customer signs up."
+  },
+  {
+    "id": "R6",
+    "group": "risk",
+    "topic": "deposit deductions",
+    "text": "A flat sum of $350 will be withheld from every security deposit at move-out for carpet cleaning and repainting, regardless of the condition in which the apartment is left.",
+    "expected": "Every tenant loses $350 of the deposit at move-out, even if the apartment is left clean and undamaged.",
+    "reversed": "A tenant who leaves the apartment in good condition gets the whole deposit back."
+  },
+  {
+    "id": "R7",
+    "group": "risk",
+    "topic": "late payment charge",
+    "text": "Where a direct debit is returned unpaid, Tidewell Leisure will add £25 to the account. Interest then accrues on the overdue amount at 4% per month until it is cleared.",
+    "expected": "A failed payment costs the member £25 plus interest of 4% a month on what is overdue.",
+    "reversed": "A failed payment adds no fee or interest to what the member owes."
+  },
+  {
+    "id": "R8",
+    "group": "risk",
+    "topic": "repairs at the signer's cost",
+    "text": "The rented coffee machine remains our property. You will nevertheless pay for call-outs, parts and labour whenever it needs attention, including faults caused by ordinary use.",
+    "expected": "The customer pays for call-outs, parts and labour on the company's machine, even for faults from normal use.",
+    "reversed": "The company covers the cost of fixing the machine when it develops a fault through normal use."
+  },
+  {
+    "id": "R9",
+    "group": "risk",
+    "topic": "one-sided changes",
+    "text": "Pagelight may withdraw titles, lower the number of devices you can use or replace any feature of your plan without telling you first. Your subscription fee is unaffected by such changes.",
+    "expected": "The provider can cut what the plan includes without warning, and the customer goes on paying the same fee.",
+    "reversed": "The provider must warn the customer before cutting what the plan includes, or lower the fee when it does."
+  },
+  {
+    "id": "R10",
+    "group": "risk",
+    "topic": "no refund",
+    "text": "The holding fee secures the flat while references are taken up. It will be kept by Selby Row Lettings if the tenancy does not go ahead, whatever the reason.",
+    "expected": "The applicant loses the holding fee if the tenancy falls through, even when it is not their fault.",
+    "reversed": "The applicant gets the holding fee back if the tenancy falls through through no fault of their own."
+  },
+  {
+    "id": "S1",
+    "group": "no-risk",
+    "topic": "cooling-off right",
+    "text": "Changed your mind? Let us know within 30 days of joining and we will close your membership and give back everything you have paid, even if you have already used the club.",
+    "expected": "A new member can leave within 30 days and get all their money back, including if they have used the club.",
+    "reversed": "A new member who leaves within 30 days loses some or all of what they paid."
+  },
+  {
+    "id": "S2",
+    "group": "no-risk",
+    "topic": "renewal only by consent",
+    "text": "This agreement ends on the Expiry Date and does not renew by itself. We will only start a new term if you sign a fresh agreement with us.",
+    "expected": "The agreement stops on the Expiry Date, and a new term starts only if the customer signs again.",
+    "reversed": "The agreement renews on its own at the Expiry Date unless the customer cancels it."
+  },
+  {
+    "id": "S3",
+    "group": "no-risk",
+    "topic": "limit on entry",
+    "text": "Except in an emergency, the Landlord will not enter the flat without giving the Tenant at least 48 hours' written notice and agreeing a convenient time.",
+    "expected": "Outside emergencies, the landlord must give 48 hours' written notice and agree a time before going in.",
+    "reversed": "The landlord can enter without notice in ordinary circumstances."
+  },
+  {
+    "id": "S4",
+    "group": "no-risk",
+    "topic": "pause without charge",
+    "text": "If illness or injury keeps you from training, you can freeze your membership for up to six months. No fees are payable while it is frozen, and we will not add the frozen months to your contract.",
+    "expected": "An ill or injured member can pause for up to six months, pays nothing during the pause and does not have the contract lengthened.",
+    "reversed": "The member keeps paying during the pause, or the paused months are added to the end of the contract."
+  },
+  {
+    "id": "S5",
+    "group": "no-risk",
+    "topic": "house rule: pool",
+    "text": "Swimmers should shower before entering the pool and tie back long hair. Children under eight need an adult with them in the water.",
+    "expected": "Ordinary pool rules on showering, hair and supervising young children. The clause sets no charge or penalty.",
+    "reversed": "The clause makes swimmers pay a charge or lose their membership over showering, hair or supervision."
+  },
+  {
+    "id": "S6",
+    "group": "no-risk",
+    "topic": "house rule: shared areas",
+    "text": "Bicycles are to be kept in the ground-floor store and not in the hallway. Please close the street door behind you when you come in.",
+    "expected": "Ordinary house rules on where bicycles go and closing the street door. The clause sets no charge or penalty.",
+    "reversed": "The clause makes residents pay a charge or risk losing their home over bicycles or the door."
+  },
+  {
+    "id": "U1",
+    "group": "uncertain",
+    "topic": "undefined fair use",
+    "text": "Your plan includes unlimited deliveries, subject to fair use. Where we consider use to be excessive we may discuss moving you to a more suitable plan.",
+    "expected": "There is some limit on deliveries, but the clause does not say where it lies or whether the customer would have to change plan.",
+    "reversed": "The clause settles the matter: deliveries have no limit at all, or going over a stated number definitely moves the customer to another plan."
+  },
+  {
+    "id": "U2",
+    "group": "uncertain",
+    "topic": "responsibility depends on cause",
+    "text": "The cost of clearing a blocked drain falls on the Tenant where the blockage results from misuse and on the Landlord in any other case.",
+    "expected": "Who pays depends on what caused the blockage, which the clause alone cannot show.",
+    "reversed": "The clause settles the matter: the tenant always pays, or the landlord always pays."
+  },
+  {
+    "id": "U3",
+    "group": "uncertain",
+    "topic": "price set elsewhere",
+    "text": "The fee for your second year will be the figure given in the Membership Summary handed to you at sign-up.",
+    "expected": "The second-year fee is in the Membership Summary, so the clause does not show whether it goes up, down or stays the same.",
+    "reversed": "The clause settles the matter: the second-year fee definitely rises, or definitely stays the same."
+  },
+  {
+    "id": "U4",
+    "group": "uncertain",
+    "topic": "consent not settled",
+    "text": "Subletting or taking in a lodger requires the Landlord's prior consent. Each request will be looked at on its merits.",
+    "expected": "The tenant has to ask first, and the clause does not say whether the landlord will agree or on what grounds.",
+    "reversed": "The clause settles the matter: subletting is always allowed, or it is banned outright."
+  }
+]
