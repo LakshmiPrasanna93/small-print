@@ -169,5 +169,5 @@ async function main() {
   if (!smoke) summary();
 }
 
-module.exports = { parse, score, stopTime, loadClauses, PROMPT };
+module.exports = { parse, score, stopTime, loadClauses, PROMPT, HOST, get, log, waitUntilFree };
 if (require.main === module) main().catch((e) => { log(`Stopped: ${e.message}`); process.exitCode = 1; });
