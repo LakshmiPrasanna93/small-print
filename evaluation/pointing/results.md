@@ -37,6 +37,7 @@ Every answer could be read.
 
 - **It misses very little.** It pointed to all 40 risky lines, warranty included. The rules found 9 of 40.
 - **Its mistakes are the cheaper kind.** An extra line to read costs a few seconds. A missed one can cost money. The pass mark still says no, and it was set in advance, so this isn't a pass.
+- **Hiding its words was the right call.** Its private notes still misread clauses. One said that free days added for an outage "could potentially cost the customer money". A reader would have seen only the quoted line.
 - **Asking about the whole agreement at once doesn't work.** It pointed to every line of two agreements, which is no help to a reader.
 - **Line by line is slow.** At 13.5 seconds a line, a 20-line agreement takes about four and a half minutes on this laptop.
 - **The rules did worse here than in any earlier round.** The writer was asked to avoid stock phrases, which is what the rules look for. That makes this set harder for them than a typical contract might be.
