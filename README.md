@@ -98,7 +98,9 @@ Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json),
 
 ### Trying a local AI model
 
-I also ran the same 60 clauses through five small AI models on my laptop, so no contract text left the device. **None passed.** The best at finding risks, Qwen3 4B, caught all 30, where the rules had found 17 when each round was new. But every model read 3 to 5 clauses backwards, such as saying the tenant pays the deposit back to the landlord, and most didn't notice when a clause leaves something open. So the tool still uses rules only. [Criteria](evaluation/local-model/criteria.md), [results](evaluation/local-model/results.md).
+I also ran the same 60 clauses through five small AI models on my laptop, so no contract text left the device. **None passed.** The best at finding risks, Qwen3 4B, caught all 30, where the rules had found 17 when each round was new. But every model read 3 to 5 clauses backwards, such as saying the tenant pays the deposit back to the landlord, and most didn't notice when a clause leaves something open. [Criteria](evaluation/local-model/criteria.md), [results](evaluation/local-model/results.md).
+
+Then I asked Qwen3 4B only to point to the lines worth reading, and quoted them from the contract instead of showing anything it wrote. On 60 new lines it found all 30 risky ones, where the rules found 7. **It still didn't pass**, because it also pointed to 5 of 18 harmless lines and the marks allow one per agreement. The new lines avoid stock phrases, which makes them harder for the rules. The tool still uses rules only. [Criteria](evaluation/pointing/criteria.md), [results](evaluation/pointing/results.md).
 
 ## What it can't do
 
