@@ -40,4 +40,4 @@ An answer that can't be read counts as not pointing. On a harmless line it's rep
 
 The clauses, labels, prompt and pass marks don't change after the first run. Every result is published, misses included. Eighty made-up lines are too few to give an accuracy rate for real contracts.
 
-**How independent this is.** The prompt was written by an AI session that had read the earlier clauses and results. The new clauses are written with AI help in a separate session that is asked not to open this repository. Nobody independent labels them.
+**How independent this is.** The prompt was written by an AI session that had read the earlier clauses and results. The new clauses are written with AI help in a separate session that is asked not to open this repository. Nobody independent labels them. Before writing, that session had seen one line about this project, which mentions a "negation fix". It was shown past results only after the file was saved, and it hasn't changed the file since.

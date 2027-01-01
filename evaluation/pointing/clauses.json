@@ -1,0 +1,642 @@
+[
+ {
+  "agreement": "rental",
+  "line": 1,
+  "group": "harmless",
+  "topic": "rent payment",
+  "text": "Rent of $1,640 reaches Pellworth Lettings by bank transfer on the third day of every month. Put your flat number in the payment reference.",
+  "reason": "It is an ordinary payment instruction with a fixed amount and date and no penalty attached."
+ },
+ {
+  "agreement": "rental",
+  "line": 2,
+  "group": "risk",
+  "topic": "rent increase",
+  "text": "Pellworth may raise the rent once the first four months have passed, by whatever amount it thinks the local market supports. You will hear about the new figure ten days before it starts.",
+  "reason": "The rent can go up during the term with no cap and very little warning."
+ },
+ {
+  "agreement": "rental",
+  "line": 3,
+  "group": "risk",
+  "topic": "landlord entry",
+  "text": "Our staff carry a key and may come into the flat at any hour to look it over, whether or not you are home. We will try to ring the bell first.",
+  "reason": "The tenant loses privacy because entry needs neither notice nor consent."
+ },
+ {
+  "agreement": "rental",
+  "line": 4,
+  "group": "open",
+  "topic": "pets",
+  "text": "Whether an animal may live in the flat, and on what terms, is covered by the Wrenfield House residents' booklet.",
+  "reason": "The answer sits in a separate booklet, so this text does not say whether pets are allowed or at what cost."
+ },
+ {
+  "agreement": "rental",
+  "line": 5,
+  "group": "harmless",
+  "topic": "deposit return",
+  "text": "Your $1,640 deposit comes back to you within twelve days of moving out. If we hold any of it back, we send dated receipts for the work it paid for.",
+  "reason": "It gives the tenant a quick deadline and proof for any deduction."
+ },
+ {
+  "agreement": "rental",
+  "line": 6,
+  "group": "risk",
+  "topic": "repairs",
+  "text": "Anything that stops working inside the flat, the boiler and wiring included, is mended at the tenant's expense. This is so even where the fault comes from age.",
+  "reason": "The tenant pays for major repairs and wear that a landlord would normally cover."
+ },
+ {
+  "agreement": "rental",
+  "line": 7,
+  "group": "risk",
+  "topic": "leaving early",
+  "text": "A tenant who moves out before the twelve months are up still owes the rent for every month left. Finding somebody else to take the flat does not reduce that sum.",
+  "reason": "Leaving early costs the full remaining rent even if the flat is re-let."
+ },
+ {
+  "agreement": "rental",
+  "line": 8,
+  "group": "harmless",
+  "topic": "loss of heating",
+  "text": "Should the heating or hot water fail between October and April, you pay no rent for each day it stays off after the first. Please phone the office so that we know when it began.",
+  "reason": "It protects the tenant by stopping rent while an essential service is down."
+ },
+ {
+  "agreement": "rental",
+  "line": 9,
+  "group": "risk",
+  "topic": "renewal",
+  "text": "Unless we have your written notice at least 100 days before the last day, the lease starts again for another twelve months. The same commitments apply to the new year.",
+  "reason": "Missing an early notice window commits the tenant to another full year."
+ },
+ {
+  "agreement": "rental",
+  "line": 10,
+  "group": "open",
+  "topic": "parking",
+  "text": "One parking space comes with the flat if this was agreed at the viewing.",
+  "reason": "It depends on a conversation that the text does not record, so the reader cannot tell if a space is included."
+ },
+ {
+  "agreement": "rental",
+  "line": 11,
+  "group": "risk",
+  "topic": "late rent",
+  "text": "Rent that arrives after the third is charged at $35 a day until the whole balance is cleared. Money you send goes towards these charges before it goes towards rent.",
+  "reason": "Daily charges build up fast and are paid first, which keeps the rent overdue."
+ },
+ {
+  "agreement": "rental",
+  "line": 12,
+  "group": "harmless",
+  "topic": "noise",
+  "text": "Please keep music and power tools quiet from 10 at night to 7 in the morning. All flats in Wrenfield House follow the same hours.",
+  "reason": "It is a normal shared-building rule that costs the tenant nothing."
+ },
+ {
+  "agreement": "rental",
+  "line": 13,
+  "group": "risk",
+  "topic": "moving to another flat",
+  "text": "Pellworth can ask you to swap to a different flat in any of its buildings by giving a week's warning. Removal costs are yours, and the rent is that of the new flat.",
+  "reason": "The tenant can be made to move at their own cost and possibly pay more rent."
+ },
+ {
+  "agreement": "rental",
+  "line": 14,
+  "group": "open",
+  "topic": "end-of-stay cleaning",
+  "text": "At the end of the tenancy the flat must be cleaned to a proper standard. Where it falls short, the customary cleaning charge is made.",
+  "reason": "Neither the standard nor the charge is stated, so the cost cannot be known from the text."
+ },
+ {
+  "agreement": "rental",
+  "line": 15,
+  "group": "harmless",
+  "topic": "replacement tenant",
+  "text": "You may pass the lease to someone else who meets our income check, and we charge nothing for the change. From the day they sign, you owe nothing further.",
+  "reason": "It gives the tenant a free way out with no remaining liability."
+ },
+ {
+  "agreement": "rental",
+  "line": 16,
+  "group": "risk",
+  "topic": "injury and damage claims",
+  "text": "By taking the flat you give up any claim against Pellworth for injury or spoiled belongings, including where we knew of the hazard and left it.",
+  "reason": "The tenant loses the right to compensation even when the landlord is at fault."
+ },
+ {
+  "agreement": "rental",
+  "line": 17,
+  "group": "risk",
+  "topic": "visitors",
+  "text": "A guest who sleeps over more than three nights in a month counts as an extra occupant. We then add $210 to that month's rent.",
+  "reason": "Ordinary visits can trigger a sizeable extra charge."
+ },
+ {
+  "agreement": "rental",
+  "line": 18,
+  "group": "open",
+  "topic": "water bill",
+  "text": "Water is paid by the landlord or the tenant, according to how the flat is metered.",
+  "reason": "The text does not say how this flat is metered, so who pays is unsettled."
+ },
+ {
+  "agreement": "rental",
+  "line": 19,
+  "group": "harmless",
+  "topic": "protection from eviction",
+  "text": "Reporting a fault to us or to the city inspector will never be treated as grounds for ending your lease or changing its price.",
+  "reason": "It protects the tenant from retaliation for complaining."
+ },
+ {
+  "agreement": "rental",
+  "line": 20,
+  "group": "risk",
+  "topic": "things left behind",
+  "text": "Belongings still in the flat at noon on your last day become ours. We may sell them and keep what they fetch.",
+  "reason": "The tenant can lose property immediately, with no chance to collect it or receive the proceeds."
+ },
+ {
+  "agreement": "gym",
+  "line": 1,
+  "group": "risk",
+  "topic": "joining term",
+  "text": "Membership at Copperline Fitness runs for eighteen months from the day you join. During that time the monthly $58 is due whether you come or stay away.",
+  "reason": "The member is locked into paying for a long period regardless of use."
+ },
+ {
+  "agreement": "gym",
+  "line": 2,
+  "group": "harmless",
+  "topic": "towels and equipment",
+  "text": "Bring a towel to the floor and wipe down each bench when you finish with it. Weights go back on the rack.",
+  "reason": "It is an everyday gym etiquette rule with no charge or loss of rights."
+ },
+ {
+  "agreement": "gym",
+  "line": 3,
+  "group": "risk",
+  "topic": "cancelling",
+  "text": "To cancel, hand a signed letter to the manager of the club where you joined, on a weekday before 4 p.m. Emails, calls and messages through the app will not end your membership.",
+  "reason": "The awkward cancellation route makes it easy to keep being charged."
+ },
+ {
+  "agreement": "gym",
+  "line": 4,
+  "group": "open",
+  "topic": "guest passes",
+  "text": "Members on the right plan can bring a friend along on certain days.",
+  "reason": "It does not say which plans or days qualify, so the member cannot tell whether they have this benefit."
+ },
+ {
+  "agreement": "gym",
+  "line": 5,
+  "group": "harmless",
+  "topic": "change of mind",
+  "text": "Changed your mind? Tell us in any way you like in the first 21 days and we refund everything you have paid, including for days you trained.",
+  "reason": "It gives the member a full refund with an easy way to claim it."
+ },
+ {
+  "agreement": "gym",
+  "line": 6,
+  "group": "risk",
+  "topic": "yearly charge",
+  "text": "Each March we collect a $79 upkeep contribution on top of the monthly fee. It is taken from the same card without a separate reminder.",
+  "reason": "It is an extra yearly cost that is taken without warning."
+ },
+ {
+  "agreement": "gym",
+  "line": 7,
+  "group": "risk",
+  "topic": "price changes",
+  "text": "Copperline sets the monthly fee and may alter it at any time by updating the price board at reception. Coming through the door afterwards means you accept the new fee.",
+  "reason": "The price can rise during the commitment, with notice that is easy to miss and acceptance assumed."
+ },
+ {
+  "agreement": "gym",
+  "line": 8,
+  "group": "harmless",
+  "topic": "illness or injury",
+  "text": "If a doctor says you should not exercise, your fees stop for as long as the note covers. Those months are not added on to the end of your term.",
+  "reason": "It spares the member from paying, now or later, for months they cannot train."
+ },
+ {
+  "agreement": "gym",
+  "line": 9,
+  "group": "open",
+  "topic": "lockers",
+  "text": "Lockers may be used in line with the arrangements in place at your home club.",
+  "reason": "The arrangements are not described, so cost and time limits are unknown."
+ },
+ {
+  "agreement": "gym",
+  "line": 10,
+  "group": "risk",
+  "topic": "missed classes",
+  "text": "Booking a class and not turning up costs $14, and so does cancelling less than twelve hours ahead. After the third time in a month you cannot book again for 30 days.",
+  "reason": "The member faces fees and loses access to classes for missed bookings."
+ },
+ {
+  "agreement": "gym",
+  "line": 11,
+  "group": "risk",
+  "topic": "closing a club",
+  "text": "If we shut your club, your membership moves to the nearest Copperline that is open, however far away that is. The closure is not a reason to end your term early.",
+  "reason": "The member keeps paying even if the only available club is impractical to reach."
+ },
+ {
+  "agreement": "gym",
+  "line": 12,
+  "group": "harmless",
+  "topic": "opening hours",
+  "text": "The club opens at 5:30 a.m. on weekdays and 7 a.m. at weekends. Everyone needs to be out of the changing rooms by 10:30 p.m.",
+  "reason": "It only states normal operating hours."
+ },
+ {
+  "agreement": "gym",
+  "line": 13,
+  "group": "risk",
+  "topic": "unpaid fees",
+  "text": "Miss one payment and the rest of your eighteen months falls due that day in a single sum. We also pass your details to a collection firm, whose bill is added to yours.",
+  "reason": "One missed payment triggers the whole balance plus collection costs."
+ },
+ {
+  "agreement": "gym",
+  "line": 14,
+  "group": "harmless",
+  "topic": "moving home",
+  "text": "Moving more than fifteen miles from every Copperline club ends your membership on the date you choose. All we need is a bill showing the new address, and there is no exit fee.",
+  "reason": "It lets the member leave free of charge when they relocate."
+ },
+ {
+  "agreement": "gym",
+  "line": 15,
+  "group": "risk",
+  "topic": "injuries on site",
+  "text": "You train at your own peril. Copperline pays nothing for an injury at the club, even one caused by a machine we had been told was broken.",
+  "reason": "The member gives up compensation even when the club is clearly negligent."
+ },
+ {
+  "agreement": "gym",
+  "line": 16,
+  "group": "open",
+  "topic": "pausing",
+  "text": "You can put your membership on hold for a while if the club agrees that your circumstances justify it.",
+  "reason": "The length, cost and qualifying circumstances of a hold are left unstated."
+ },
+ {
+  "agreement": "gym",
+  "line": 17,
+  "group": "risk",
+  "topic": "photos and video",
+  "text": "We film on the gym floor, and by joining you let us use your face and voice in our adverts for as long as we wish. No payment is made, and a request to take the footage down will be declined.",
+  "reason": "The member permanently gives up control over the use of their image."
+ },
+ {
+  "agreement": "gym",
+  "line": 18,
+  "group": "open",
+  "topic": "personal training sessions",
+  "text": "Training sessions you have bought should be used within the validity period for that package.",
+  "reason": "No validity period is given, so the member cannot tell when paid sessions are lost."
+ },
+ {
+  "agreement": "gym",
+  "line": 19,
+  "group": "harmless",
+  "topic": "wrong charges",
+  "text": "When we take too much from your card, we return the difference within three working days. We also cover any overdraft fee your bank charged because of it.",
+  "reason": "It protects the member from the cost of the gym's billing mistakes."
+ },
+ {
+  "agreement": "gym",
+  "line": 20,
+  "group": "risk",
+  "topic": "facilities withdrawn",
+  "text": "The pool, sauna and class timetable are extras that we may withdraw for good at any point. Your monthly fee stays the same when they go.",
+  "reason": "The member can lose the facilities they joined for while paying the full price."
+ },
+ {
+  "agreement": "subscription",
+  "line": 1,
+  "group": "open",
+  "topic": "storage allowance",
+  "text": "Your Larkbox account comes with a generous amount of storage, subject to fair use.",
+  "reason": "Neither the allowance nor fair use is given a figure, so the limit is unknown."
+ },
+ {
+  "agreement": "subscription",
+  "line": 2,
+  "group": "risk",
+  "topic": "free trial",
+  "text": "The trial lasts seven days and needs a card. On the eighth day we charge for a whole year, $144, and the payment stays with us even if you leave that afternoon.",
+  "reason": "A forgotten trial turns into a non-refundable annual charge."
+ },
+ {
+  "agreement": "subscription",
+  "line": 3,
+  "group": "harmless",
+  "topic": "renewal reminder",
+  "text": "Three weeks before each yearly payment we email you the date and the amount. If that email was not sent, you can have the payment back in full.",
+  "reason": "It gives advance notice of a charge and a refund if the company fails to send it."
+ },
+ {
+  "agreement": "subscription",
+  "line": 4,
+  "group": "risk",
+  "topic": "changes to the plan",
+  "text": "Larkbox may take features out of your plan and sell them separately. The price you already pay will not go down as a result.",
+  "reason": "The customer can end up with less for the same money or pay extra to keep a feature."
+ },
+ {
+  "agreement": "subscription",
+  "line": 5,
+  "group": "risk",
+  "topic": "ownership of uploads",
+  "text": "Anything you upload may be copied, adapted and sold by Larkbox and the companies it works with. That permission carries on after you close the account.",
+  "reason": "The customer permanently gives up control and value of their own content."
+ },
+ {
+  "agreement": "subscription",
+  "line": 6,
+  "group": "harmless",
+  "topic": "account sign-in",
+  "text": "Choose a password of at least twelve characters and keep it to yourself. Each account is meant for one person.",
+  "reason": "It is a standard security and account-use rule."
+ },
+ {
+  "agreement": "subscription",
+  "line": 7,
+  "group": "open",
+  "topic": "refunds",
+  "text": "Refund requests are looked at case by case under the policy in force when you ask.",
+  "reason": "The policy is not set out and can change, so the text does not tell the customer whether they would get a refund."
+ },
+ {
+  "agreement": "subscription",
+  "line": 8,
+  "group": "risk",
+  "topic": "using more than your plan",
+  "text": "Once you go past 500 exports in a month, each further one is billed at $0.90. We do not stop the exports or alert you when you cross that number.",
+  "reason": "Usage can run up an unlimited bill with no warning."
+ },
+ {
+  "agreement": "subscription",
+  "line": 9,
+  "group": "harmless",
+  "topic": "leaving",
+  "text": "The Close Account button in settings ends your subscription on the spot. We send back the unused part of what you paid, worked out by the day.",
+  "reason": "It offers an easy exit with a pro-rata refund, which favours the customer."
+ },
+ {
+  "agreement": "subscription",
+  "line": 10,
+  "group": "risk",
+  "topic": "disputes",
+  "text": "Any quarrel with Larkbox goes to a private arbitrator that we appoint, and you pay half the cost. You may not go to court or join with other customers in a claim.",
+  "reason": "The customer loses access to court and group claims and must share the cost."
+ },
+ {
+  "agreement": "subscription",
+  "line": 11,
+  "group": "risk",
+  "topic": "lost files",
+  "text": "Larkbox makes no promise that your files will survive. If we wipe them by mistake, the most you can recover is $10.",
+  "reason": "Compensation for a loss caused by the company is limited to a token amount."
+ },
+ {
+  "agreement": "subscription",
+  "line": 12,
+  "group": "open",
+  "topic": "student price",
+  "text": "Students pay a lower price for as long as they remain eligible.",
+  "reason": "The lower price and the eligibility test are both missing from the text."
+ },
+ {
+  "agreement": "subscription",
+  "line": 13,
+  "group": "harmless",
+  "topic": "outages",
+  "text": "For every full hour the service is down we add a free day to your subscription. It is applied by itself, so there is no form to fill in.",
+  "reason": "The customer is compensated automatically when the service fails."
+ },
+ {
+  "agreement": "subscription",
+  "line": 14,
+  "group": "risk",
+  "topic": "account suspension",
+  "text": "We can lock your account at any moment and need not say why. Payments continue while it is locked, and your files cannot be opened.",
+  "reason": "The customer can lose access without explanation while still being charged."
+ },
+ {
+  "agreement": "subscription",
+  "line": 15,
+  "group": "risk",
+  "topic": "sharing your information",
+  "text": "We pass your contact list and browsing history to advertising firms that pay us for them. Using Larkbox means you agree, and there is no setting to switch this off.",
+  "reason": "Personal data is sold with no way to refuse."
+ },
+ {
+  "agreement": "subscription",
+  "line": 16,
+  "group": "harmless",
+  "topic": "contacting support",
+  "text": "Write to the help desk through the form in the app. Messages are answered in English and Spanish, Monday to Friday.",
+  "reason": "It is routine information about how to reach support."
+ },
+ {
+  "agreement": "subscription",
+  "line": 17,
+  "group": "risk",
+  "topic": "price after the first year",
+  "text": "The $12 monthly rate is for new customers and lasts a year. After that you move to $31 a month without any action on your part.",
+  "reason": "The price more than doubles automatically after the first year."
+ },
+ {
+  "agreement": "subscription",
+  "line": 18,
+  "group": "open",
+  "topic": "extra users",
+  "text": "Adding a colleague to the account may affect what you pay.",
+  "reason": "It does not say whether or by how much the price changes."
+ },
+ {
+  "agreement": "subscription",
+  "line": 19,
+  "group": "harmless",
+  "topic": "your files when you go",
+  "text": "After you close the account your files stay ready to download for 90 days at no cost. They are then erased, along with our backups.",
+  "reason": "It gives the customer free time to retrieve data and then full deletion."
+ },
+ {
+  "agreement": "subscription",
+  "line": 20,
+  "group": "risk",
+  "topic": "card on file",
+  "text": "If your card is declined, we may charge any other card or bank account you have ever used with us. We add $25 for each attempt.",
+  "reason": "Money can be taken from accounts the customer did not choose, with a fee each time."
+ },
+ {
+  "agreement": "warranty",
+  "line": 1,
+  "group": "risk",
+  "topic": "call-out charge",
+  "text": "Every visit by a Hearthmoor engineer costs you $95, paid before the work begins. A second visit for the same fault is charged again.",
+  "reason": "The homeowner pays per visit even when the first repair did not work."
+ },
+ {
+  "agreement": "warranty",
+  "line": 2,
+  "group": "risk",
+  "topic": "older equipment",
+  "text": "Hearthmoor does not pay towards any appliance or system that is more than eight years old. Your yearly premium is the same whether or not your equipment falls within this limit.",
+  "reason": "The homeowner may pay full premium for equipment that is not covered."
+ },
+ {
+  "agreement": "warranty",
+  "line": 3,
+  "group": "harmless",
+  "topic": "booking a repair",
+  "text": "Report faults by phone or on the website, and have your plan number ready. An adult should be at home when the engineer calls.",
+  "reason": "It is a plain administrative step for arranging a visit."
+ },
+ {
+  "agreement": "warranty",
+  "line": 4,
+  "group": "open",
+  "topic": "roof leaks",
+  "text": "Leaks from the roof are included where your level of plan provides for them.",
+  "reason": "The text does not say which plan levels include roof leaks."
+ },
+ {
+  "agreement": "warranty",
+  "line": 5,
+  "group": "harmless",
+  "topic": "speed of repair",
+  "text": "An engineer will be with you within 48 hours of your call. If we are later than that, you may hire your own and we repay the bill in full.",
+  "reason": "It gives the homeowner a firm deadline and a paid alternative."
+ },
+ {
+  "agreement": "warranty",
+  "line": 6,
+  "group": "risk",
+  "topic": "yearly limit",
+  "text": "We pay no more than $1,200 in any plan year, across everything in the house. You settle whatever is above that, even if we picked the repair.",
+  "reason": "A low total limit can leave the homeowner with most of a large bill."
+ },
+ {
+  "agreement": "warranty",
+  "line": 7,
+  "group": "risk",
+  "topic": "signs of earlier trouble",
+  "text": "A claim is refused if our engineer believes the fault had begun before your plan did. You carry the burden of showing otherwise, and any inspection you arrange for that is at your cost.",
+  "reason": "The provider can deny a claim on belief alone and leaves the homeowner to pay to prove it wrong."
+ },
+ {
+  "agreement": "warranty",
+  "line": 8,
+  "group": "open",
+  "topic": "replacement or repair",
+  "text": "When an item cannot sensibly be mended, Hearthmoor will replace it or offer another suitable solution.",
+  "reason": "It does not define what is sensible or what other solution the homeowner might get."
+ },
+ {
+  "agreement": "warranty",
+  "line": 9,
+  "group": "harmless",
+  "topic": "guarantee on work",
+  "text": "Our repairs are guaranteed for a year. If the same part fails in that time, we fix it again and you pay nothing, not even for the parts.",
+  "reason": "It protects the homeowner from paying twice for a failed repair."
+ },
+ {
+  "agreement": "warranty",
+  "line": 10,
+  "group": "risk",
+  "topic": "yearly service",
+  "text": "You must have each system serviced every six months by a firm on our list and keep the invoices. One missing invoice ends the cover for the whole house.",
+  "reason": "A small paperwork gap forfeits all cover, and the servicing is an added cost."
+ },
+ {
+  "agreement": "warranty",
+  "line": 11,
+  "group": "risk",
+  "topic": "using your own tradesperson",
+  "text": "If anyone other than Hearthmoor touches a covered item, even to stop a flood, the plan no longer applies to that item.",
+  "reason": "The homeowner loses cover for taking reasonable emergency action."
+ },
+ {
+  "agreement": "warranty",
+  "line": 12,
+  "group": "harmless",
+  "topic": "selling your home",
+  "text": "If you sell the house, the remaining cover can go to the buyer free of charge. If they do not want it, we refund you for the months left.",
+  "reason": "The homeowner keeps the value of the plan through a transfer or a refund."
+ },
+ {
+  "agreement": "warranty",
+  "line": 13,
+  "group": "risk",
+  "topic": "ending the plan",
+  "text": "You may end the plan only on its anniversary. Leaving at any other time costs $180, and the premium already paid is not returned.",
+  "reason": "Leaving outside one day a year means a fee and a lost premium."
+ },
+ {
+  "agreement": "warranty",
+  "line": 14,
+  "group": "open",
+  "topic": "time limit for reporting",
+  "text": "Faults need to be reported promptly after you notice them.",
+  "reason": "Promptly is not defined, so the homeowner cannot tell when a report would be too late."
+ },
+ {
+  "agreement": "warranty",
+  "line": 15,
+  "group": "harmless",
+  "topic": "plan paperwork",
+  "text": "Your plan number and start date are printed on the card in the welcome pack. Let us know if your phone number changes.",
+  "reason": "It is basic record-keeping information with no cost or penalty."
+ },
+ {
+  "agreement": "warranty",
+  "line": 16,
+  "group": "risk",
+  "topic": "damage during repairs",
+  "text": "Opening up walls, floors or ceilings may be needed to reach a fault. Making them good afterwards is your job and your expense.",
+  "reason": "The homeowner bears potentially large restoration costs caused by the repair."
+ },
+ {
+  "agreement": "warranty",
+  "line": 17,
+  "group": "risk",
+  "topic": "replacement parts",
+  "text": "Hearthmoor may fit used or unbranded parts without telling you. If this cancels the maker's own guarantee, we owe you nothing for it.",
+  "reason": "The homeowner can lose the manufacturer's guarantee without being told or compensated."
+ },
+ {
+  "agreement": "warranty",
+  "line": 18,
+  "group": "harmless",
+  "topic": "refused claims",
+  "text": "When we turn down a claim we send the reason in writing with photographs. You can then ask for an independent surveyor, whose fee we pay and whose decision we follow.",
+  "reason": "It gives the homeowner a free and binding independent review."
+ },
+ {
+  "agreement": "warranty",
+  "line": 19,
+  "group": "open",
+  "topic": "outbuildings",
+  "text": "Garages and other outbuildings are treated as part of the home in some cases.",
+  "reason": "The cases are not listed, so the homeowner cannot tell whether an outbuilding is covered."
+ },
+ {
+  "agreement": "warranty",
+  "line": 20,
+  "group": "risk",
+  "topic": "renewal premium",
+  "text": "The plan renews each year by itself at a premium we work out from your past claims. The new amount first appears on your bank statement.",
+  "reason": "The price can rise without limit, and the homeowner learns of it only after paying."
+ }
+]
