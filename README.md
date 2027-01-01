@@ -96,6 +96,10 @@ The clauses were written with AI help, in sessions that hadn't opened the engine
 
 Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json), [results](evaluation/results.md). Round 2: [criteria](evaluation/round-2/criteria.md), [clauses](evaluation/round-2/clauses.json), [results](evaluation/round-2/results.md). Round 3: [criteria](evaluation/round-3/criteria.md), [clauses](evaluation/round-3/clauses.json), [results](evaluation/round-3/results.md).
 
+### Trying a local AI model
+
+I also ran the same 60 clauses through five small AI models on my laptop, so no contract text left the device. **None passed.** The best at finding risks, Qwen3 4B, caught all 30, where the rules had found 17 when each round was new. But every model read 3 to 5 clauses backwards, such as saying the tenant pays the deposit back to the landlord, and most didn't notice when a clause leaves something open. So the tool still uses rules only. [Criteria](evaluation/local-model/criteria.md), [results](evaluation/local-model/results.md).
+
 ## What it can't do
 
 **This isn't legal advice.** It looks for common English wording, so it can miss a clause written in an unusual way, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
