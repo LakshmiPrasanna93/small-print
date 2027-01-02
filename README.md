@@ -145,7 +145,7 @@ Then I asked Qwen3 4B only to point to the lines worth reading, and quoted them 
 
 ## What it can't do
 
-**This isn't legal advice.** It can miss a clause, it reads each line on its own so it can't notice when two conflict, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
+**This isn't legal advice.** It can miss a clause, even with the AI, which passed over "Lost books are charged at $40 each" in a quick check. Also, it reads each line on its own so it can't notice when two conflict, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
 
 **Warranties and vendor contracts are still a gap.** They're part of why I built this, but the rules cover rental, gym and subscription terms, and the AI reading has only been tried on a few made-up ones. In a quick check with made-up lines, the rules flagged 1 of 12 typical warranty conditions and 3 of 12 vendor contract lines. It misses wording such as "the warranty is void if repaired by anyone else" and "any change in design will be charged extra".
 
