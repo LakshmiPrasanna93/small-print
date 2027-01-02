@@ -152,7 +152,7 @@ function controller() {
   };
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-  const ctx=vm.createContext({Print:P,document:{getElementById:get,querySelectorAll:()=>[],querySelector:()=>get('selected')},navigator:{},innerWidth:1000,setTimeout(){}});
+  const ctx=vm.createContext({Print:P,Reader:require('./reader.js'),AI:{find:()=>new Promise(()=>{})},document:{getElementById:get,querySelectorAll:()=>[],querySelector:()=>get('selected')},navigator:{},innerWidth:1000,setTimeout(){}});
   vm.runInContext(code,ctx); return {get,paste(t){get('back').onclick();get('text').value=t;get('read').onclick();}};
 }
 test('E07 literal HTML remains escaped in document UI',()=>{

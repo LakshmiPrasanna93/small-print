@@ -1,4 +1,4 @@
-const { ROLES } = require('../../local/prompts.js');
+const { ROLES } = require('../../reader.js');
 
 // A second question, asked only about lines the first one picked out, to let go of lines that only help the signer.
 const SECOND = {

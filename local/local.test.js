@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict'), http = require('node:http');
-const { parts, isHeading } = require('./parts.js');
+const { parts, isHeading } = require('../reader.js');
 const say = (t) => parts(t).map((p) => t.slice(p.start, p.end));
 
 test('parts keep every word of the contract', () => {
@@ -92,5 +92,20 @@ test('the model is not asked about titles, and is told who the reader is', async
   assert.equal((await post('One.', {}, 'pirate')).status, 400);
 });
 test('tenants and customers still get the tested question, word for word', () => {
-  assert.equal(require('./prompts.js').first('customer'), require('../evaluation/pointing/run.js').PROMPTS.line);
+  assert.equal(require('../reader.js').question('customer'), require('../evaluation/pointing/run.js').PROMPTS.line);
+});
+test('the laptop serves the same files as the demo, and nothing else', async (t) => {
+  const { base } = await setup(t), fs = require('node:fs'), path = require('node:path');
+  for (const [url, f] of [['/', 'index.html'], ['/engine.js', 'engine.js'], ['/reader.js', 'reader.js'], ['/ai.js', 'ai.js'], ['/vendor/web-llm.js', 'vendor/web-llm.js']]) {
+    const r = await fetch(base + url);
+    assert.equal(r.status, 200);
+    assert.equal(await r.text(), fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+  }
+  for (const url of ['/README.md', '/local/server.js', '/..%2fengine.js', '/constructor']) assert.equal((await fetch(base + url)).status, 404);
+  assert.equal((await (await fetch(base + '/status')).json()).app, 'small-print');
+});
+test('the browser model is asked the same question, within the same limits, as the tested one', () => {
+  const R = require('../reader.js'), tested = require('../evaluation/pointing/run.js');
+  assert.deepEqual(R.SCHEMA, tested.SCHEMAS.line);
+  assert.equal(R.MAX_ANSWER, tested.OPTIONS.num_predict);
 });
