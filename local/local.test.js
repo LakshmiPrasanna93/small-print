@@ -22,6 +22,7 @@ async function setup(t, o = {}) {
   const fake = http.createServer((q, s) => {
     let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
       const j = (x, code = 200) => { s.writeHead(code); s.end(JSON.stringify(x)); };
+      if (o.hang) return;
       if (q.url === '/api/tags') return j({ models: o.missing ? [] : [{ name: 'qwen3:4b' }] });
       if (q.url === '/api/ps') return j({ models: [] });
       if (q.url === '/api/show') return j({ capabilities: ['thinking'] });
@@ -62,4 +63,16 @@ test('refuses other websites, other host names and empty text', async (t) => {
   assert.equal((await post('   ')).status, 400);
   const code = await new Promise((r) => http.get({ port, host: '127.0.0.1', headers: { host: 'evil.example' } }, (s) => { s.resume(); r(s.statusCode); }));
   assert.equal(code, 403);
+});
+test('tells a slow Ollama from one that is not running', async (t) => {
+  process.env.SMALL_PRINT_WAIT = '200';
+  t.after(() => { delete process.env.SMALL_PRINT_WAIT; });
+  const slow = await setup(t, { hang: true });
+  assert.match((await (await slow.post('One.')).json()).message, /too long/);
+  process.env.SMALL_PRINT_OLLAMA = 'http://127.0.0.1:1';
+  delete require.cache[require.resolve('./server.js')];
+  const server = require('./server.js').createServer();
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  assert.match((await (await fetch(`http://127.0.0.1:${server.address().port}/status`)).json()).message, /isn't running/);
 });

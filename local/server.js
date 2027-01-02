@@ -9,12 +9,13 @@ const { PROMPTS, SCHEMAS, OPTIONS, parseLine } = require('../evaluation/pointing
 
 const MODEL = 'qwen3:4b', MAX_BYTES = 1_000_000;
 const PORT = Number(process.env.PORT || 4317), OLLAMA = process.env.SMALL_PRINT_OLLAMA || 'http://127.0.0.1:11434';
+const WAIT = Number(process.env.SMALL_PRINT_WAIT || 45000); // a busy laptop can take over 20 seconds to answer
 const PAGE = path.join(__dirname, 'index.html');
 
 async function ollama(url, body, signal) {
   const r = await fetch(OLLAMA + url, {
     ...(body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}),
-    signal: AbortSignal.any([AbortSignal.timeout(body?.messages ? 280000 : 10000), ...(signal ? [signal] : [])]),
+    signal: AbortSignal.any([AbortSignal.timeout(body?.messages ? 280000 : WAIT), ...(signal ? [signal] : [])]),
   });
   const data = await r.json();
   if (!r.ok) throw new Error(data.error || `status ${r.status}`);
@@ -27,8 +28,8 @@ async function status() {
     if (!models.some((m) => m.name === MODEL)) return { ready: false, message: `Qwen3 4B isn't installed. Run "ollama pull ${MODEL}" first.` };
     const busy = ((await ollama('/api/ps')).models || []).map((m) => m.name).filter((n) => n !== MODEL);
     return { ready: true, message: busy.length ? `Ollama is also running ${busy.join(', ')}, so this may be slower than usual.` : '' };
-  } catch {
-    return { ready: false, message: "Ollama isn't running. Open Ollama, then try again." };
+  } catch (e) {
+    return { ready: false, message: e.name === 'TimeoutError' ? 'Ollama is taking too long to answer. Wait a minute, then try again.' : "Ollama isn't running. Open Ollama, then try again." };
   }
 }
 
