@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://huggingface.co https://*.hf.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Small Print</title>
 <meta name="description" content="Paste a rental or service contract and see the clauses that cost people money.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🔎%3C/text%3E%3C/svg%3E">
@@ -127,28 +127,24 @@ function explainPart(n) {
 
 // The AI reading. ai.js decides where it runs, and the page looks the same everywhere.
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const SCORE = { laptop: 'On 8 made-up contracts it picked out all 32 risky clauses, and also 9 of 32 harmless ones.', browser: 'The same model, run another way, picked out all 32 risky clauses on 8 made-up contracts, and also 9 of 32 harmless ones. It hasn’t been scored in a browser yet.' };
-let place = { where: 'looking', message: '' }, answers = [], took = [], stop = null, state = 'idle', problem = '', loading = null;
+const SCORE = 'On 8 made-up contracts it picked out all 32 risky clauses, and also 9 of 32 harmless ones.';
+let place = { where: 'looking', message: '' }, answers = [], took = [], stop = null, state = 'idle', problem = '';
 function drawAI() {
   const real = (list) => list.filter((p) => !p.heading).length, all = real(parts), done = real(parts.slice(0, answers.length));
   const picked = answers.map((a, i) => a === true ? i : -1).filter((i) => i >= 0), failed = answers.map((a, i) => a === null ? i : -1).filter((i) => i >= 0);
   const say = (m) => m ? `<p class="small">${esc(m)}</p>` : '';
   let html = '', list = '';
-  if (state === 'loading') {
-    const opening = loading?.cached || place.downloaded;
-    html = `<h2>${opening ? 'Opening the AI model' : 'Downloading the AI model'}</h2><progress value="${loading?.progress || 0}" max="1" aria-label="Model ready"></progress>
-      <p class="small">${Math.round((loading?.progress || 0) * 100)}%. ${opening ? 'This can take a minute or two.' : 'This is about 2.3 GB and happens once. You can read the wording rules below meanwhile.'}</p>`;
-  } else if (state === 'reading' || state === 'done') {
+  if (state === 'reading' || state === 'done') {
     const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 20, left = Math.ceil(each * (all - done) / 60);
     html = `<h2>${picked.length ? `The AI picked out ${plural(picked.length, 'part')}` : state === 'reading' ? 'The AI is reading…' : 'The AI picked nothing out'}</h2>`;
     html += state === 'reading' ? `<progress value="${done}" max="${all || 1}" aria-label="Parts read"></progress><p class="small">${done} of ${all} parts read. ${left <= 1 ? 'About a minute left.' : `About ${left} minutes left.`}</p>`
-      : `<p class="small">${done < all ? `Stopped after ${done} of ${all} parts. Parts with a dashed line weren’t read.` : `All ${all} parts were read.`}${failed.length ? ` ${plural(failed.length, 'part')} couldn’t be read.` : ''}${picked.length ? '' : ' That doesn’t mean the contract is safe.'} ${SCORE[place.where] || ''}</p>${done < all ? '<p><button id="start">Read it again</button></p>' : ''}`;
+      : `<p class="small">${done < all ? `Stopped after ${done} of ${all} parts. Parts with a dashed line weren’t read.` : `All ${all} parts were read.`}${failed.length ? ` ${plural(failed.length, 'part')} couldn’t be read.` : ''}${picked.length ? '' : ' That doesn’t mean the contract is safe.'} ${SCORE}</p>${done < all ? '<p><button id="start">Read it again</button></p>' : ''}`;
     html += say(problem); list = [...picked, ...failed].sort((a, b) => a - b).map((i) => { const w = words(parts[i]); return `<li><button data-go="${i}">${answers[i] === null ? 'Couldn’t be read: ' : ''}${esc(w.length > 110 ? w.slice(0, 107) + '…' : w)}</button></li>`; }).join('');
   } else if (place.where === 'looking') html = '<h2>AI reading</h2><p class="small">Checking whether this device can run it…</p>';
-  else if (place.where === 'none') html = `<h2>AI reading isn’t available here</h2><p class="small">${esc(place.message)}</p><p class="small">The wording rules below still work, but they miss many clauses written in plain words.</p>`;
-  else html = `<h2>Have an AI read every line</h2><p>It catches plainly worded clauses that the rules below miss. It runs on this device, so your contract isn’t sent anywhere.</p>
-    ${place.where === 'browser' && !place.downloaded ? '<p class="small">The first time, your browser downloads the model, about 2.3 GB. It needs about 4 GB of free memory, so close other programs first. It can take half a minute a line without a strong graphics card.</p>' : ''}${say(place.message)}${say(problem)}
-    <p><button class="go" id="start">${place.where === 'browser' && !place.downloaded ? 'Download and read' : 'Read with AI'}</button></p>`;
+  else if (place.where === 'none') html = `<h2>AI reading isn’t available here</h2><p class="small">${esc(place.message)}</p>${place.setup ? '<p class="small"><a href="https://github.com/LakshmiPrasanna93/small-print#on-your-own-laptop">Set it up on your computer</a>. It’s this same page, free, with an AI that reads every line.</p>' : ''}<p class="small">The wording rules below still work, but they miss many clauses written in plain words.</p>`;
+  else html = `<h2>Have an AI read every line</h2><p>It catches plainly worded clauses that the rules below miss. It runs on this computer, so your contract isn’t sent anywhere.</p>
+    ${say(place.message)}${say(problem)}
+    <p><button class="go" id="start">Read with AI</button></p>`;
   // Stop stays put while the rest is redrawn, so a click on it is never lost.
   const at = document.activeElement?.dataset?.go;
   $('ai-body').innerHTML = html; $('ai-list').innerHTML = list; $('stop').hidden = !stop;
@@ -159,17 +155,15 @@ function mark(i) {
   s.className = a === true ? 'yes' : a === null || (a === undefined && state === 'done') ? (parts[i].heading ? 'head' : 'unread') : parts[i].heading ? 'head' : '';
   if (state === 'reading' && i === answers.length) s.classList.add('now');
 }
-function reset() { stop?.abort(); stop = null; answers = []; took = []; state = 'idle'; problem = ''; loading = null; }
+function reset() { stop?.abort(); stop = null; answers = []; took = []; state = 'idle'; problem = ''; }
 async function readWithAI() {
   reset(); parts.forEach((_, i) => mark(i));
   const mine = stop = new AbortController();
-  state = 'loading'; if (place.where === 'laptop') state = 'reading';
+  state = 'reading';
   drawAI();
   try {
-    await AI.read({ where: place.where, text, role: $('role').value, signal: mine.signal, send: (e) => {
+    await AI.read({ text, role: $('role').value, signal: mine.signal, send: (e) => {
       if (mine !== stop) return;
-      if (e.type === 'loading') loading = e;
-      if (e.type === 'start') { state = 'reading'; if (place.where === 'browser') place.downloaded = true; }
       if (e.type === 'part') { answers[e.i] = e.point; if (!parts[e.i].heading) took.push(e.seconds); mark(e.i); }
       if (e.type !== 'done') { if (state === 'reading' && answers.length < parts.length) mark(answers.length); drawAI(); }
     } });

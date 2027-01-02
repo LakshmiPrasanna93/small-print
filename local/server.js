@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT || 4317), OLLAMA = process.env.SMALL_PRINT_
 const WAIT = Number(process.env.SMALL_PRINT_WAIT || 45000); // a busy laptop can take over 20 seconds to answer
 const OPTIONS = { temperature: 0, seed: 7, num_ctx: 4096, num_predict: MAX_ANSWER };
 const ROOT = path.join(__dirname, '..');
-const FILES = { '/': 'index.html', '/engine.js': 'engine.js', '/reader.js': 'reader.js', '/ai.js': 'ai.js', '/vendor/web-llm.js': 'vendor/web-llm.js' };
+const FILES = { '/': 'index.html', '/engine.js': 'engine.js', '/reader.js': 'reader.js', '/ai.js': 'ai.js' };
 
 async function ollama(url, body, signal) {
   const r = await fetch(OLLAMA + url, {

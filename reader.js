@@ -1,5 +1,5 @@
 // The AI reading, shared by every place Small Print runs: how a contract is split, what the model is asked,
-// and what is kept of its answers. Where the model runs is decided in ai.js (in a page) or local/server.js.
+// and what is kept of its answers. local/server.js asks the model, and ai.js connects the page to it.
 (function () {
 const { sentences } = typeof module !== 'undefined' ? require('./engine.js') : window.Print;
 const MODEL = 'Qwen3 4B';
@@ -22,7 +22,7 @@ const ROLES = {
 const question = (role) => PROMPT.replace(TESTED, ROLES[role].says);
 const SCHEMA = { type: 'object', properties: { note: { type: 'string' }, point: { type: 'string', enum: ['yes', 'no'] } }, required: ['note', 'point'] };
 const MAX_ANSWER = 300;
-// In a browser the model's answer starts with an empty <think></think>, even with thinking turned off.
+// Some ways of running the model put an empty <think></think> before the answer, even with thinking turned off.
 const parse = (raw) => { try { const a = JSON.parse(raw.replace(/^\s*<think>\s*<\/think>\s*/, '')); return ['yes', 'no'].includes(a.point) ? a.point === 'yes' : null; } catch { return null; } };
 
 // Splits a contract into short parts, close to the one to three sentence lines the model was tested on.

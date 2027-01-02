@@ -22,7 +22,7 @@ A contract gives every clause the same weight on the page. The line about keepin
 |---|---|
 | **My contribution** | The problem comes from my own paperwork. I caught it reading clauses backwards, and asked for the evaluation on unseen clauses. |
 | **Development** | AI-assisted, under my direction. |
-| **AI in the product** | Optional. A small model, Qwen3 4B, answers one question about each line: is it worth reading closely? It runs on your device, and its own words are never shown. Without it, the app uses wording rules. |
+| **AI in the product** | **None on the website,** which uses wording rules. On your own computer, a small model, Qwen3 4B, answers one question about each line: is it worth reading closely? Its own words are never shown. |
 | **Evidence and docs** | [Tests on clauses it hadn't seen](#evaluation), none fully passed · [usability test plan](usability-test.md), not run yet · regression tests. No PRD. |
 
 ## How it works
@@ -34,11 +34,10 @@ A contract gives every clause the same weight on the page. The line about keepin
 | **Weak at** | Misses most clauses in plain words | Also points to some harmless lines, and is slow |
 | **What you see** | A plain explanation | Only the contract's own words, because the model sometimes explains clauses backwards |
 
-**The same app runs everywhere.** It picks the best option the device has:
+**The same files run everywhere.** The page checks what it can use:
 
-1. **On your own computer,** with [Ollama](#on-your-own-laptop).
-2. **On any website,** inside your browser. This needs an up-to-date Chrome or Edge, 8 GB of memory and a graphics card that supports WebGPU. The model is downloaded once, about 2.3 GB, and only when you ask.
-3. **Anywhere else,** including phones, the wording rules run alone and the page says why.
+- **On your own computer,** it uses the AI reading through [Ollama](#on-your-own-laptop), with the rules alongside.
+- **On a website,** it uses the rules alone, and links to the steps for the AI reading. A model inside the browser [crashed in testing](evaluation/browser-model/results.md), and an online AI service would mean sending contracts off the device.
 
 You also say who you are in the contract, such as tenant, freelancer or employee, because a clause that costs one side protects the other.
 
@@ -104,8 +103,6 @@ The original 17 tests and 27 new regression checks cover the seven synthetic per
 
 **Neither passes.** The rules miss too much, and the AI flags too many harmless lines. Nothing was read backwards. [Criteria](evaluation/unseen-agreements/criteria.md), [results](evaluation/unseen-agreements/results.md).
 
-<!--browser-->**In the browser.** The model is the same but compressed differently, so it's being scored separately. [Criteria](evaluation/browser-model/criteria.md).<!--/browser-->
-
 How it got here:
 
 | Test | What it showed | What changed |
@@ -115,6 +112,7 @@ How it got here:
 | [AI that only points](evaluation/pointing/results.md) | 30 of 30 risky lines, and 5 of 18 harmless ones | Became the AI reading |
 | [20 whole agreements](evaluation/test-pack/results.md) | AI 21 of 23 risks; rules 11 of 23, with 3 read backwards | Fixed the 3, skipped headings, asked who the reader is |
 | [A second AI question](evaluation/second-look/results.md) | Dropped harmless lines, but risky ones too | Not used |
+| [AI inside the browser](evaluation/browser-model/results.md) | Crashed a laptop's graphics before finishing one agreement | Website keeps the rules |
 
 ### Three rounds on the rules
 
@@ -155,7 +153,7 @@ For anything big, ask someone qualified.
 
 ## Run it
 
-Put these files on any web host, in the same folder: `index.html`, `engine.js`, `reader.js`, `ai.js` and `vendor/`. There's no build step and no server code. Opening `index.html` straight from a folder works too, with the rules alone.
+Put these files on any web host, in the same folder: `index.html`, `engine.js`, `reader.js` and `ai.js`. There's no build step and no server code. Opening `index.html` straight from a folder works.
 
 For the tests, with Node 20.3 or later:
 
@@ -165,7 +163,7 @@ node --test
 
 Each clause is one entry in `engine.js`, with its pattern, its meaning, its question and the topic used when the line is unclear. Less standard wordings for the same clause sit in `ALSO`, just below. The example agreement is made up.
 
-The AI reading is in two files. `reader.js` holds the question, how a contract is split and what's kept of the answers. `ai.js` decides where the model runs. `vendor/web-llm.js` is [WebLLM](https://github.com/mlc-ai/web-llm) 0.2.89, used under its Apache 2.0 licence.
+The AI reading is in two files. `reader.js` holds the question, how a contract is split and what's kept of the answers. `ai.js` checks whether the model is available.
 
 ### On your own laptop
 
