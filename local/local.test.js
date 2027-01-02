@@ -109,3 +109,9 @@ test('the browser model is asked the same question, within the same limits, as t
   assert.deepEqual(R.SCHEMA, tested.SCHEMAS.line);
   assert.equal(R.MAX_ANSWER, tested.OPTIONS.num_predict);
 });
+test('an answer that starts with an empty think block is still read', () => {
+  const { parse } = require('../reader.js');
+  assert.equal(parse('<think>\n\n</think>\n\n{\n  "note": "a",\n  "point": "yes"\n}'), true);
+  assert.equal(parse('{"note":"a","point":"no"}'), false);
+  assert.equal(parse('<think>It costs money</think>{"note":'), null);
+});

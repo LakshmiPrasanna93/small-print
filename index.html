@@ -135,8 +135,9 @@ function drawAI() {
   const say = (m) => m ? `<p class="small">${esc(m)}</p>` : '';
   let html = '', list = '';
   if (state === 'loading') {
-    html = `<h2>${loading?.cached || place.downloaded ? 'Opening the AI model' : 'Downloading the AI model'}</h2><progress value="${loading?.progress || 0}" max="1" aria-label="Model ready"></progress>
-      <p class="small">${Math.round((loading?.progress || 0) * 100)}%. ${place.downloaded ? 'This can take a minute or two.' : 'This is about 2.3 GB and happens once. You can read the wording rules below meanwhile.'}</p>`;
+    const opening = loading?.cached || place.downloaded;
+    html = `<h2>${opening ? 'Opening the AI model' : 'Downloading the AI model'}</h2><progress value="${loading?.progress || 0}" max="1" aria-label="Model ready"></progress>
+      <p class="small">${Math.round((loading?.progress || 0) * 100)}%. ${opening ? 'This can take a minute or two.' : 'This is about 2.3 GB and happens once. You can read the wording rules below meanwhile.'}</p>`;
   } else if (state === 'reading' || state === 'done') {
     const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 20, left = Math.ceil(each * (all - done) / 60);
     html = `<h2>${picked.length ? `The AI picked out ${plural(picked.length, 'part')}` : state === 'reading' ? 'The AI is reading…' : 'The AI picked nothing out'}</h2>`;
@@ -146,7 +147,7 @@ function drawAI() {
   } else if (place.where === 'looking') html = '<h2>AI reading</h2><p class="small">Checking whether this device can run it…</p>';
   else if (place.where === 'none') html = `<h2>AI reading isn’t available here</h2><p class="small">${esc(place.message)}</p><p class="small">The wording rules below still work, but they miss many clauses written in plain words.</p>`;
   else html = `<h2>Have an AI read every line</h2><p>It catches plainly worded clauses that the rules below miss. It runs on this device, so your contract isn’t sent anywhere.</p>
-    ${place.where === 'browser' && !place.downloaded ? '<p class="small">The first time, your browser downloads the model, about 2.3 GB. It’s slow on computers without a strong graphics card.</p>' : ''}${say(place.message)}${say(problem)}
+    ${place.where === 'browser' && !place.downloaded ? '<p class="small">The first time, your browser downloads the model, about 2.3 GB. It needs about 4 GB of free memory, so close other programs first. It can take half a minute a line without a strong graphics card.</p>' : ''}${say(place.message)}${say(problem)}
     <p><button class="go" id="start">${place.where === 'browser' && !place.downloaded ? 'Download and read' : 'Read with AI'}</button></p>`;
   // Stop stays put while the rest is redrawn, so a click on it is never lost.
   const at = document.activeElement?.dataset?.go;

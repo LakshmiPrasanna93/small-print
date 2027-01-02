@@ -11,7 +11,7 @@ const BROWSER_MODEL = {
   integrity: { model_lib: 'sha256-Kvw5ntAdiuZBvqwFKFZ8jOIujJxyA7oIJ8ROE8Yr6Zw=' },
   vram_required_MB: 3431.59, overrides: { context_window_size: 4096 },
 };
-const CONFIG = { model_list: [BROWSER_MODEL] }, NEEDS = 3e9;
+const CONFIG = { model_list: [BROWSER_MODEL] }, NEEDS = 5e9;
 const HOME = /^(127\.0\.0\.1|localhost)$/;
 let engine = null;
 
@@ -35,7 +35,7 @@ async function find() {
   const have = await downloaded();
   if (!have) {
     const { quota = Infinity, usage = 0 } = await navigator.storage?.estimate?.().catch(() => ({})) ?? {};
-    if (quota - usage < NEEDS) return none("There isn't enough free space for the model. It needs about 3 GB.");
+    if (quota - usage < NEEDS) return none("There isn't enough free space for the model. It needs about 5 GB while it downloads, and half that afterwards.");
   }
   return { where: 'browser', message: s?.message || '', downloaded: have };
 }

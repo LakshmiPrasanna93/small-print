@@ -22,7 +22,8 @@ const ROLES = {
 const question = (role) => PROMPT.replace(TESTED, ROLES[role].says);
 const SCHEMA = { type: 'object', properties: { note: { type: 'string' }, point: { type: 'string', enum: ['yes', 'no'] } }, required: ['note', 'point'] };
 const MAX_ANSWER = 300;
-const parse = (raw) => { try { const a = JSON.parse(raw); return ['yes', 'no'].includes(a.point) ? a.point === 'yes' : null; } catch { return null; } };
+// In a browser the model's answer starts with an empty <think></think>, even with thinking turned off.
+const parse = (raw) => { try { const a = JSON.parse(raw.replace(/^\s*<think>\s*<\/think>\s*/, '')); return ['yes', 'no'].includes(a.point) ? a.point === 'yes' : null; } catch { return null; } };
 
 // Splits a contract into short parts, close to the one to three sentence lines the model was tested on.
 // Every part is a range of the original text, so the page always shows the contract's own words.

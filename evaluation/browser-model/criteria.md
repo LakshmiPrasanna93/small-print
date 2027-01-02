@@ -21,3 +21,7 @@ The hosted page offers the AI reading only if, on the six core agreements:
 Harmless clauses picked out are reported against the same limit as before, 4 of 24. Ollama's version missed that limit with 7, and the page says so, so missing it doesn't block the offer. More than 10 of 24 does.
 
 If any of these fails, the hosted page keeps the wording rules alone. Time per part is reported.
+
+## Changed before the run
+
+A four-line check with made-up lines, none from the set, showed that the browser's answers start with an empty `<think></think>`, so none could be read. That's now skipped. The question, the settings and the model are the same.
