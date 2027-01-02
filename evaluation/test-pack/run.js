@@ -3,7 +3,9 @@
 // The pack folder holds Text/ and Answer_key/cases.json. Finished agreements are kept, so it can be run again.
 const fs = require('fs'), path = require('path');
 const APP = process.env.APP || 'http://127.0.0.1:4317';
-const OUT = path.join(__dirname, 'results'), FILE = path.join(OUT, 'answers.json');
+const OUT = path.join(__dirname, 'results', process.env.RUN || ''), FILE = path.join(OUT, 'answers.json');
+// Who the reader is, in the words the app uses. Everyone else is the tenant, member or customer.
+const ROLE = { Designer: 'freelancer', Freelancer: 'freelancer', Employee: 'employee', freelancer: 'freelancer', employee: 'employee' };
 const clean = (s) => s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 // true, false, or null when nothing was pointed to and a part couldn't be read.
@@ -26,7 +28,7 @@ function summary(dir, cases, saved) {
       return `${k.ref} ${k.group} ${p === null ? 'UNREAD' : p === (k.group !== 'no-risk') ? 'ok' : p ? 'POINTED' : 'MISSED'}`;
     });
     const secs = Math.round(run.seconds.reduce((a, b) => a + b, 0));
-    console.log(`${c.id} ${c.title} (${c.track}): ${marks.join(' | ')} | all parts pointed to: ${run.answers.map((a, i) => a ? i : -1).filter((i) => i >= 0).join(',')} of ${run.parts.length} | ${secs}s`);
+    console.log(`${c.id} ${c.title} (${c.track}): ${marks.join(' | ')} | all parts pointed to: ${run.answers.map((a, i) => a ? i : -1).filter((i) => i >= 0).join(',')} of ${run.parts.length}, headings skipped ${run.parts.filter((p) => p.heading).length} | ${secs}s`);
   }
   for (const [track, g] of Object.entries(total)) for (const [group, t] of Object.entries(g)) console.log(`${track} ${group}: pointed to ${t.pointed} of ${t.of}, unread ${t.unread}`);
 }
@@ -39,7 +41,7 @@ async function main() {
   if (!process.argv.includes('--summary')) for (const c of cases) {
     if (saved[c.id]) continue;
     const text = clean(fs.readFileSync(path.join(dir, 'Text', c.file), 'utf8'));
-    const r = await fetch(APP + '/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
+    const r = await fetch(APP + '/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, role: ROLE[c.role] || 'customer' }) });
     if (!r.ok) throw new Error((await r.json()).message);
     const run = { parts: [], answers: [], seconds: [] };
     let finished = false, rest = '';

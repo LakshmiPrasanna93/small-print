@@ -34,4 +34,6 @@ matters: "yes" if there is something, "no" if it is nothing.`,
     keep: (a) => (['yes', 'no'].includes(a.matters) ? a.matters === 'yes' : null),
   },
 };
-module.exports = { ROLES, first, SECOND, SCHEMAS, OPTIONS, parseLine };
+// Which second question the app asks, if any. Chosen by the rule in evaluation/second-look/criteria.md.
+const CHOSEN = null;
+module.exports = { ROLES, first, SECOND, CHOSEN, SCHEMAS, OPTIONS, parseLine };

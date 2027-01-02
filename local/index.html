@@ -13,7 +13,8 @@
   h1 { margin:0; line-height:1; font-size:15px; font-weight:400 } h1 b { font-size:clamp(54px,9vw,104px); letter-spacing:-.04em; margin-left:.08em }
   .intro { max-width:60ch; margin:10px 0 22px }
   h2 { font-size:24px; margin:0 0 6px }
-  button, textarea { font:inherit; color:inherit }
+  button, textarea, select { font:inherit; color:inherit }
+  .role { margin:0 0 12px } select { border:1.5px solid var(--ink); border-radius:3px; padding:6px 10px; background:#fff; max-width:100% }
   button { background:#fff; border:1.5px solid var(--ink); border-radius:3px; padding:8px 16px; cursor:pointer; font-weight:700 } button.go { background:var(--ink); color:#fff } button:disabled { opacity:.5; cursor:default }
   :focus-visible { outline:3px solid #2b62ff; outline-offset:2px }
   textarea { width:100%; height:300px; border:1.5px solid var(--line); border-radius:3px; padding:16px; resize:vertical }
@@ -23,6 +24,7 @@
   .two { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr); gap:46px; align-items:start }
   .doc { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.6; color:var(--quiet) }
   .doc .yes { font-size:23px; line-height:1.35; color:var(--ink); background:var(--hi); padding:0 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+  .doc .head { color:var(--ink); font-weight:700 }
   .doc .unread { border-bottom:2px dashed var(--ink); color:var(--ink) }
   .doc .now { outline:2px solid var(--line); outline-offset:2px }
   .doc .on { outline:3px solid #2b62ff }
@@ -40,6 +42,7 @@
   <p class="intro">Paste a contract in English. A model on this laptop picks the lines worth reading closely, and they grow. It never rewrites them: everything you see is the contract's own wording. Nothing is saved or sent anywhere.</p>
   <p class="note" id="note" role="alert" hidden></p>
   <div id="edit">
+    <p class="role"><label for="role">In this contract, I am the</label> <select id="role"><!--roles--></select></p>
     <textarea id="text" aria-label="Your contract" placeholder="Paste the contract here" spellcheck="false"></textarea>
     <div class="bar"><button class="go" id="read">Read it</button><button id="sample">Load the example</button></div>
   </div>
@@ -79,14 +82,14 @@ function draw() {
   parts.forEach((p, i) => {
     doc.append(text.slice(at, p.start));
     const s = document.createElement('span');
-    s.textContent = text.slice(p.start, p.end); s.dataset.i = i;
+    s.textContent = text.slice(p.start, p.end); s.dataset.i = i; if (p.heading) s.className = 'head';
     doc.append(s); at = p.end;
   });
   doc.append(text.slice(at));
 }
 function mark(i) {
   const s = $('doc').querySelector(`[data-i="${i}"]`);
-  s.className = answers[i] === true ? 'yes' : answers[i] === null ? 'unread' : '';
+  s.className = answers[i] === true ? 'yes' : answers[i] === null ? 'unread' : parts[i].heading ? 'head' : '';
   if (answers[i] !== true && answers[i] !== null) return;
   const li = document.createElement('li'), b = document.createElement('button');
   const w = words(i);
@@ -98,25 +101,27 @@ function mark(i) {
   li.append(b); $('list').append(li);
 }
 function progress() {
-  const done = answers.length, n = answers.filter((a) => a === true).length;
-  $('count').textContent = n ? `${plural(n, 'part')} worth reading closely` : done === parts.length ? 'Nothing picked out' : 'Reading…';
-  $('bar').max = parts.length || 1; $('bar').value = done;
+  const all = parts.filter((p) => !p.heading).length, done = parts.slice(0, answers.length).filter((p) => !p.heading).length, n = answers.filter((a) => a === true).length;
+  $('count').textContent = n ? `${plural(n, 'part')} worth reading closely` : done === all ? 'Nothing picked out' : 'Reading…';
+  $('bar').max = all || 1; $('bar').value = done;
   $('copy').disabled = !n;
   const now = $('doc').querySelector('.now'); if (now) now.classList.remove('now');
-  if (stop && done < parts.length) $('doc').querySelector(`[data-i="${done}"]`)?.classList.add('now');
+  if (stop && done < all) $('doc').querySelector(`[data-i="${answers.length}"]`)?.classList.add('now');
   if (!stop) return;
   const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 14;
-  const left = Math.ceil(each * (parts.length - done) / 60);
-  $('status').textContent = `${done} of ${parts.length} parts read. ${left <= 1 ? 'About a minute left.' : `About ${left} minutes left.`}`;
+  const left = Math.ceil(each * (all - done) / 60);
+  $('status').textContent = `${done} of ${all} parts read. ${left <= 1 ? 'About a minute left.' : `About ${left} minutes left.`}`;
 }
 function finish(message) {
   stop = null;
-  for (let i = answers.length; i < parts.length; i++) $('doc').querySelector(`[data-i="${i}"]`).className = 'unread';
-  const missing = parts.length - answers.length, failed = answers.filter((a) => a === null).length;
+  for (let i = answers.length; i < parts.length; i++) $('doc').querySelector(`[data-i="${i}"]`).className = parts[i].heading ? 'head' : 'unread';
+  const real = (list) => list.filter((p) => !p.heading).length, all = real(parts), read = real(parts.slice(0, answers.length)), heads = parts.length - all;
+  const missing = all - read, failed = answers.filter((a) => a === null).length;
   progress();
   $('bar').hidden = true; $('stop').hidden = true; $('back').hidden = false;
-  $('status').textContent = missing ? `Stopped after ${answers.length} of ${parts.length} parts. The parts with a dashed line weren't read.`
-    : failed ? `Finished. ${plural(failed, 'part')} couldn't be read, so read ${failed === 1 ? 'it' : 'them'} yourself.` : `Finished. All ${parts.length} parts were read.`;
+  $('status').textContent = missing ? `Stopped after ${read} of ${all} parts. The parts with a dashed line weren't read.`
+    : failed ? `Finished. ${plural(failed, 'part')} couldn't be read, so read ${failed === 1 ? 'it' : 'them'} yourself.` : `Finished. All ${all} parts were read.`;
+  if (heads) $('status').textContent += ` ${plural(heads, 'heading')} in bold ${heads === 1 ? "wasn't" : "weren't"} checked.`;
   if (!answers.some((a) => a === true) && !missing) $('status').textContent += " That doesn't mean the contract is safe.";
   note(message);
 }
@@ -125,7 +130,7 @@ function handle(e) {
     parts = e.parts; answers = []; took = []; $('list').textContent = '';
     draw(); $('edit').hidden = true; $('view').hidden = false; $('bar').hidden = false; $('stop').hidden = false; $('back').hidden = true;
     progress();
-  } else if (e.type === 'part') { answers[e.i] = e.point; took.push(e.seconds); mark(e.i); progress(); }
+  } else if (e.type === 'part') { answers[e.i] = e.point; if (!parts[e.i].heading) took.push(e.seconds); mark(e.i); progress(); }
 }
 async function read() {
   text = $('text').value.replace(/\r\n?/g, '\n');
@@ -135,7 +140,7 @@ async function read() {
   $('read').disabled = true;
   let started = false, done = false, message = '';
   try {
-    const r = await fetch('/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }), signal: mine.signal });
+    const r = await fetch('/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, role: $('role').value }), signal: mine.signal });
     if (!r.ok) { stop = null; note((await r.json()).message); return; }
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let rest = ''; ;) {

@@ -21,6 +21,19 @@ function parts(text) {
     }
     out.push({ start: s.start, end: s.end, count: 1 });
   }
-  return out.map(({ start, end }) => ({ start, end }));
+  return out.map(({ start, end }) => ({ start, end, ...(isHeading(text.slice(start, end)) ? { heading: true } : {}) }));
 }
-module.exports = { parts };
+
+// Titles and section names aren't worth asking about. A short line can also be a real term ("No refunds"),
+// so anything that could say something about money, time, permission or limits is read like the rest.
+const SAYS_NO = /\b(?:no|non|not|never|nil|without|only|must|required|compulsory|mandatory|forfeit\w*|waived?)\b|[₹$€£%\d]/i;
+const SAYS_MORE = /\b(?:may|will|shall|can|cannot|is|are|was|be|has|have|does|do|pay\w*|paid|fees?|charg\w*|refund\w*|deposits?|rent|costs?|prices?|due|penalt\w*|cancel\w*|renew\w*|notice|expir\w*|requir\w*|subject|lose|loss|lost|interest|max\w*|min\w*|limit\w*|within|up to|per|each|every|extra|late|early|automatic\w*|free|before|after|until|unless|if|when|hours?|days?|weeks?|months?|years?|own risk|final|strictly|prohibited|banned|allowed)\b/i;
+function isHeading(line) {
+  const t = line.trim();
+  if (/_{4,}/.test(t) && !/[.;]/.test(t)) return true; // a signature line
+  if (/\n/.test(t) || /[.;:!?]$/.test(t)) return false;
+  const words = t.split(/\s+/).length;
+  if (t === t.toUpperCase() && words <= 8 && !SAYS_NO.test(t.replace(/^(?:part|section|schedule|annex)\s+\w+/i, ''))) return true;
+  return words <= 8 && !/^(?:[-•*(]|\d|\w[.)])/.test(t) && !SAYS_NO.test(t) && !SAYS_MORE.test(t);
+}
+module.exports = { parts, isHeading };

@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict'), http = require('node:http');
-const { parts } = require('./parts.js');
+const { parts, isHeading } = require('./parts.js');
 const say = (t) => parts(t).map((p) => t.slice(p.start, p.end));
 
 test('parts keep every word of the contract', () => {
@@ -19,6 +19,7 @@ test('joins wrapped lines, keeps clauses apart and splits long paragraphs', () =
 
 // A stand-in for Ollama. Says yes to lines that mention a fee, and writes a note that must never reach the page.
 async function setup(t, o = {}) {
+  const asked = [];
   const fake = http.createServer((q, s) => {
     let b = ''; q.on('data', (d) => { b += d; }).on('end', () => {
       const j = (x, code = 200) => { s.writeHead(code); s.end(JSON.stringify(x)); };
@@ -28,6 +29,7 @@ async function setup(t, o = {}) {
       if (q.url === '/api/show') return j({ capabilities: ['thinking'] });
       const r = JSON.parse(b), line = r.messages[1].content;
       assert.equal(r.think, false);
+      asked.push(r.messages);
       if (o.fail) return j({ error: 'boom' }, 500);
       j({ message: { content: /garbled/.test(line) ? '{"note":' : JSON.stringify({ note: 'SECRET NOTE', point: /fee/.test(line) ? 'yes' : 'no' }) } });
     });
@@ -39,7 +41,7 @@ async function setup(t, o = {}) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => { server.close(); server.closeAllConnections(); fake.close(); fake.closeAllConnections(); });
   const base = `http://127.0.0.1:${server.address().port}`;
-  return { base, port: server.address().port, post: (text, h = {}) => fetch(base + '/check', { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify({ text }) }) };
+  return { asked, base, port: server.address().port, post: (text, h = {}, role) => fetch(base + '/check', { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify({ text, role }) }) };
 }
 const events = async (r) => (await r.text()).trim().split('\n').map((l) => JSON.parse(l));
 
@@ -75,4 +77,20 @@ test('tells a slow Ollama from one that is not running', async (t) => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => server.close());
   assert.match((await (await fetch(`http://127.0.0.1:${server.address().port}/status`)).json()).message, /isn't running/);
+});
+test('titles are skipped, and short lines that say something are not', () => {
+  for (const t of ['RESIDENTIAL TENANCY AGREEMENT', 'CANCELLATION', 'PART II   MEASUREMENTS AND CHANGES', 'Owner: Leena Rao    Tenant: Ravi Menon', 'For the customer __________']) assert.ok(isHeading(t), t);
+  for (const t of ['No refunds', 'NO REFUNDS', 'DEPOSIT NON-REFUNDABLE', 'One guest maximum', 'Parking at own risk', '3. No pets', 'Adults only', '- Cleaning extra', 'Rent payable weekly', 'Late fee ₹500', 'FEES DOUBLE AFTER 30 DAYS', 'Pets are welcome.']) assert.ok(!isHeading(t), t);
+  for (const c of require('../evaluation/pointing/clauses.json')) assert.ok(!isHeading(c.text), c.text);
+});
+test('the model is not asked about titles, and is told who the reader is', async (t) => {
+  const { post, asked } = await setup(t);
+  const e = await events(await post('PAYMENT\nThe client will pay late.', {}, 'freelancer'));
+  assert.equal(asked.length, 1);
+  assert.match(asked[0][0].content, /freelancer or supplier/);
+  assert.deepEqual(e.filter((x) => x.type === 'part').map((x) => x.point), [false, false]);
+  assert.equal((await post('One.', {}, 'pirate')).status, 400);
+});
+test('tenants and customers still get the tested question, word for word', () => {
+  assert.equal(require('./prompts.js').first('customer'), require('../evaluation/pointing/run.js').PROMPTS.line);
 });
