@@ -138,5 +138,5 @@ async function main() {
   if (!smoke) summary();
 }
 
-module.exports = { check, score, parseLine, parseWhole, AGREEMENTS, MIX };
+module.exports = { check, score, parseLine, parseWhole, AGREEMENTS, MIX, PROMPTS, SCHEMAS, OPTIONS };
 if (require.main === module) main().catch((e) => { log(`Stopped: ${e.message}`); process.exitCode = 1; });
