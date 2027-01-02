@@ -2,7 +2,8 @@
 // Usage: node evaluation/second-look/run.js <pack folder> [--summary]
 const fs = require('fs'), path = require('path');
 const { get, HOST, log, waitUntilFree } = require('../local-model/run.js');
-const { SECOND, OPTIONS } = require('../../local/prompts.js');
+const { OPTIONS } = require('../../local/prompts.js');
+const { SECOND } = require('./prompts.js');
 const MODEL = 'qwen3:4b', OUT = path.join(__dirname, 'results'), FILE = path.join(OUT, 'answers.json');
 const clean = (s) => s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 const readJson = (f) => JSON.parse(clean(fs.readFileSync(f, 'utf8')));

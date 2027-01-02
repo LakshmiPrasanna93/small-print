@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
 const { parts } = require('./parts.js');
-const { ROLES, first, SECOND, CHOSEN, SCHEMAS, OPTIONS, parseLine } = require('./prompts.js');
+const { ROLES, first, SCHEMAS, OPTIONS, parseLine } = require('./prompts.js');
 
 const MODEL = 'qwen3:4b', MAX_BYTES = 1_000_000;
 const PORT = Number(process.env.PORT || 4317), OLLAMA = process.env.SMALL_PRINT_OLLAMA || 'http://127.0.0.1:11434';
@@ -32,8 +32,6 @@ async function status() {
   }
 }
 
-const tryJson = (s) => { try { return JSON.parse(s); } catch { return null; } };
-
 async function check(text, role, send, signal) {
   const list = parts(text);
   send({ type: 'start', parts: list });
@@ -50,8 +48,6 @@ async function check(text, role, send, signal) {
     try {
       const answer = parseLine(await ask(first(role), SCHEMAS.line, line));
       if (answer) point = answer.point === 'yes';
-      // Only a clear no lets a line go. An answer that can't be read leaves it picked out.
-      if (point && CHOSEN) { const a = tryJson(await ask(SECOND[CHOSEN].prompt(role), SECOND[CHOSEN].schema, line)); if (a && SECOND[CHOSEN].keep(a) === false) point = false; }
       failures = 0;
     } catch (e) {
       if (signal.aborted) return;
