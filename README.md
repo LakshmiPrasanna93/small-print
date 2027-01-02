@@ -22,7 +22,7 @@ A contract gives every clause the same weight on the page. The line about keepin
 |---|---|
 | **My contribution** | The problem comes from my own paperwork. I caught it reading clauses backwards, and asked for the evaluation on unseen clauses. |
 | **Development** | AI-assisted, under my direction. |
-| **AI in the product** | **None.** It matches wording with rules, and your contract stays on your device. |
+| **AI in the product** | **None in the demo.** It matches wording with rules. The separate [laptop version](#on-your-own-laptop) uses a small AI model that runs on your computer. In both, your contract stays on your device. |
 | **Evidence and docs** | [Three evaluations on unseen clauses](#evaluation-on-unseen-clauses), none passed · [usability test plan](usability-test.md), not run yet · regression tests. No PRD. |
 
 ## What it finds
@@ -90,7 +90,7 @@ The regression tests only show that known cases still work. So I also set pass m
 - **What didn't.** It misses clauses that leave the answer open, such as "subject to fair use". It also told a tenant they must give notice when the clause said the landlord must.
 - **What I take from it.** Adding more wording helps, but each new set brings phrasing it hasn't seen. Passing probably needs something that works out who must do what, not a longer list of patterns.
 
-**These results are for earlier versions.** Since round 3, the tool also quotes the exception or condition in a line. That change hasn't been tested on unseen clauses.
+**The latest version hasn't passed either.** On [whole agreements it hadn't seen](evaluation/unseen-agreements/results.md), written in plain wording, the rules explained only 4 of 24 core risks. They gave no wrong warnings and read nothing backwards. The tenant's notice mistake above is fixed.
 
 The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate.
 
@@ -98,7 +98,9 @@ Round 1: [criteria](evaluation/criteria.md), [clauses](evaluation/clauses.json),
 
 ### Trying a local AI model
 
-I also ran the same 60 clauses through five small AI models on my laptop, so no contract text left the device. **None passed.** The best at finding risks, Qwen3 4B, caught all 30, where the rules had found 17 when each round was new. But every model read 3 to 5 clauses backwards, such as saying the tenant pays the deposit back to the landlord, and most didn't notice when a clause leaves something open. So the tool still uses rules only. [Criteria](evaluation/local-model/criteria.md), [results](evaluation/local-model/results.md).
+I also ran the same 60 clauses through five small AI models on my laptop, so no contract text left the device. **None passed.** The best at finding risks, Qwen3 4B, caught all 30, where the rules had found 17 when each round was new. But every model read 3 to 5 clauses backwards, such as saying the tenant pays the deposit back to the landlord, and most didn't notice when a clause leaves something open. [Criteria](evaluation/local-model/criteria.md), [results](evaluation/local-model/results.md).
+
+Then I asked Qwen3 4B only to point to the lines worth reading, and quoted them from the contract instead of showing anything it wrote. On 60 new lines it found all 30 risky ones, where the rules found 7. **It still didn't pass**, because it also pointed to 5 of 18 harmless lines and the marks allow one per agreement. The new lines avoid stock phrases, which makes them harder for the rules. The demo still uses rules only, and the model is in a separate [laptop version](#on-your-own-laptop). [Criteria](evaluation/pointing/criteria.md), [results](evaluation/pointing/results.md).
 
 ## What it can't do
 
@@ -110,13 +112,25 @@ For anything big, ask someone qualified.
 
 ## Run it
 
-Open `index.html`. For the 60 tests, with Node 18 or later:
+Open `index.html`. For the tests, with Node 20.3 or later:
 
 ```bash
 node --test
 ```
 
 Each clause is one entry in `engine.js`, with its pattern, its meaning, its question and the topic used when the line is unclear. Less standard wordings for the same clause sit in `ALSO`, just below. The example agreement is made up.
+
+## On your own laptop
+
+The laptop version asks Qwen3 4B, running in [Ollama](https://ollama.com), which lines are worth reading closely. It makes those lines bigger and shows only the contract's own words, because the model sometimes explains clauses backwards.
+
+1. Install Node 20.3 or later and Ollama, then run `ollama pull qwen3:4b`.
+2. On Windows, open `local/Start Small Print.cmd`. Anywhere else, run `node local/server.js`.
+
+- **It's slow.** Allow about 14 seconds a line on a laptop without a graphics card. Lines appear as they're read, and you can stop at any time.
+- **It hasn't passed my tests.** It rarely misses a risky line, but it also picks out some harmless ones. On [rental, membership and subscription agreements it hadn't seen](evaluation/unseen-agreements/results.md) it picked out all 24 risky clauses and 7 of 24 harmless ones, where my limit was 4. On [an earlier set of 20](evaluation/test-pack/results.md) it picked out 21 of 23 risky checks and 5 of 17 harmless ones. I accepted that here, because an extra line to read costs less than a missed one.
+- **It reads each part on its own,** so it can't notice when two clauses conflict.
+- **Nothing is saved or uploaded.** The page only answers to your own computer.
 
 ## What I'd add next
 

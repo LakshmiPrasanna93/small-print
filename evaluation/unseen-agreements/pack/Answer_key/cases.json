@@ -1,0 +1,714 @@
+[
+  {
+    "id": "rental-1",
+    "title": "First-Floor Flat Letting Agreement",
+    "role": "tenant",
+    "track": "Core",
+    "file": "rental-1.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "no-risk",
+        "topic": "safety checks",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Orrin will have the boiler, wiring and extractor fans looked at by a qualified person once a year and will pay whatever that costs."
+      },
+      {
+        "ref": "2",
+        "group": "risk",
+        "topic": "rent increase",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The monthly rent of 940 can go up whenever Orrin thinks local prices have moved. A text message sent the evening before the higher amount falls due is enough."
+      },
+      {
+        "ref": "3",
+        "group": "no-risk",
+        "topic": "house rules",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "Music and power tools should be off between ten at night and seven in the morning. The same hours apply to every flat in the building."
+      },
+      {
+        "ref": "4",
+        "group": "risk",
+        "topic": "deposit",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The 1,400 deposit goes toward repainting and new carpets once Pemberley moves out, however clean the flat is. None of it comes back."
+      },
+      {
+        "ref": "5",
+        "group": "uncertain",
+        "topic": "pets",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Pemberley may keep an animal in the flat if it is suitable for the building."
+      },
+      {
+        "ref": "6",
+        "group": "no-risk",
+        "topic": "landlord entry",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Orrin must agree a time with Pemberley at least two days ahead before coming inside. The only exception is a leak, fire or gas smell that puts somebody in danger."
+      },
+      {
+        "ref": "7",
+        "group": "risk",
+        "topic": "leaving early",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "If Pemberley moves out before the eighteen months are up, every remaining month is still owed. This applies even after somebody else has moved in and started paying."
+      },
+      {
+        "ref": "8",
+        "group": "uncertain",
+        "topic": "shared costs",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Some of the cost of the shared hallway is passed on to Pemberley each spring. The share is worked out in the usual way."
+      },
+      {
+        "ref": "9",
+        "group": "no-risk",
+        "topic": "late rent",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "Rent is due on the 3rd of each month. Pemberley has until the 10th to send it before it counts as late, and nothing is added for using those extra days."
+      },
+      {
+        "ref": "10",
+        "group": "risk",
+        "topic": "belongings",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Orrin can sell anything stored in the loft or bike shed and keep the money. Pemberley does not have to be told before or after the sale."
+      }
+    ]
+  },
+  {
+    "id": "rental-2",
+    "title": "Garden Cottage Tenancy",
+    "role": "tenant",
+    "track": "Core",
+    "file": "rental-2.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "no-risk",
+        "topic": "upkeep",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The tenant puts the bins out on Tuesdays and keeps the path to the gate clear of leaves."
+      },
+      {
+        "ref": "2",
+        "group": "risk",
+        "topic": "repairs",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The tenant pays for all work the cottage needs, including the roof, the outer walls and the drains. Age and storm damage make no difference."
+      },
+      {
+        "ref": "3",
+        "group": "uncertain",
+        "topic": "visitors",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Long-staying visitors may affect the amount of rent."
+      },
+      {
+        "ref": "4",
+        "group": "no-risk",
+        "topic": "home unusable",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "If flooding, fire or a failed heating system makes the cottage unfit to sleep in, no rent is charged for those nights. Thistlewick also pays for a similar place nearby until the tenant can return."
+      },
+      {
+        "ref": "5",
+        "group": "risk",
+        "topic": "landlord entry",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Thistlewick staff and prospective buyers may let themselves in at any hour. The tenant will not be told beforehand and need not be at home."
+      },
+      {
+        "ref": "6",
+        "group": "no-risk",
+        "topic": "deposit",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "The 900 deposit sits with an independent holding scheme, not with Thistlewick. It goes back to the tenant within ten days of moving out, and Thistlewick has to show a receipt for anything it wants to take from it."
+      },
+      {
+        "ref": "7",
+        "group": "risk",
+        "topic": "renewal",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Another twelve months begins by itself unless the tenant posts a letter that arrives between 90 and 80 days before the end date. A letter outside those ten days has no effect."
+      },
+      {
+        "ref": "8",
+        "group": "no-risk",
+        "topic": "rent increase",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Thistlewick cannot change the rent during any twelve-month period."
+      },
+      {
+        "ref": "9",
+        "group": "uncertain",
+        "topic": "parking",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Use of the space beside the barn is included for now."
+      },
+      {
+        "ref": "10",
+        "group": "risk",
+        "topic": "injury",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The tenant cannot claim anything from Thistlewick for being hurt at the cottage. That remains so where Thistlewick knew about the danger and left it alone."
+      }
+    ]
+  },
+  {
+    "id": "membership-1",
+    "title": "Cragfall Climbing Hall Membership",
+    "role": "member",
+    "track": "Core",
+    "file": "membership-1.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "risk",
+        "topic": "minimum term",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Membership lasts at least eighteen months. Injury, pregnancy, losing a job or moving to another city does not shorten it."
+      },
+      {
+        "ref": "2",
+        "group": "no-risk",
+        "topic": "hall rules",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "Outdoor shoes stay in the racks by the entrance. Only liquid chalk is allowed on the walls."
+      },
+      {
+        "ref": "3",
+        "group": "uncertain",
+        "topic": "access hours",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Entry on weekday evenings depends on the member's band."
+      },
+      {
+        "ref": "4",
+        "group": "no-risk",
+        "topic": "hall closure",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "When the hall is shut for more than three days in a row, Cragfall sends the fee for those days back to the member's card. The member does not need to ask."
+      },
+      {
+        "ref": "5",
+        "group": "risk",
+        "topic": "image use",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Cragfall may film the member and use the footage in adverts anywhere, for as long as it likes. The member gets no payment and cannot ask for a clip to be taken down."
+      },
+      {
+        "ref": "6",
+        "group": "no-risk",
+        "topic": "guests",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The member can bring a friend twice a month free of charge. The friend signs in at the front desk."
+      },
+      {
+        "ref": "7",
+        "group": "risk",
+        "topic": "price change",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Cragfall can charge a different monthly fee from any date it picks. The member finds out from the amount on their bank statement."
+      },
+      {
+        "ref": "8",
+        "group": "no-risk",
+        "topic": "equipment injury",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Cragfall answers for injuries caused by worn ropes, loose holds or poor supervision, and nothing in this membership takes that away."
+      },
+      {
+        "ref": "9",
+        "group": "uncertain",
+        "topic": "lockers",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Lockers that stay in use for too long will be dealt with by the desk team."
+      },
+      {
+        "ref": "10",
+        "group": "risk",
+        "topic": "missed payment",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "One failed payment makes all the remaining months payable that same day. A 120 handling charge goes on top."
+      }
+    ]
+  },
+  {
+    "id": "membership-2",
+    "title": "Tallowgate Makers' Workshop Membership",
+    "role": "member",
+    "track": "Core",
+    "file": "membership-2.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "no-risk",
+        "topic": "leaving",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The member can leave at the end of any month by sending an email before the last day. Nothing more is owed after that."
+      },
+      {
+        "ref": "2",
+        "group": "risk",
+        "topic": "suspension",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The committee can suspend a member without saying why. Workshop credit bought in advance is lost on the day of suspension."
+      },
+      {
+        "ref": "3",
+        "group": "no-risk",
+        "topic": "price change",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Tallowgate writes to the member sixty days before the monthly price changes. Anyone who leaves within those sixty days pays the old price until they go."
+      },
+      {
+        "ref": "4",
+        "group": "risk",
+        "topic": "ownership of work",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Designs drawn or built in the workshop belong to Tallowgate, which may sell them under its own name. This covers pieces the member made for a paying customer."
+      },
+      {
+        "ref": "5",
+        "group": "uncertain",
+        "topic": "materials",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Timber and metal taken from the store are charged at a fair rate."
+      },
+      {
+        "ref": "6",
+        "group": "risk",
+        "topic": "machine damage",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "If a machine stops working while the member is signed in on it, the member buys a new one. It does not matter that the machine was old or already faulty."
+      },
+      {
+        "ref": "7",
+        "group": "no-risk",
+        "topic": "training",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The member completes a one-hour safety session before using the laser cutter or the lathe. The session is free and runs every Saturday."
+      },
+      {
+        "ref": "8",
+        "group": "uncertain",
+        "topic": "weekend use",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Members can book weekend benches in line with current arrangements."
+      },
+      {
+        "ref": "9",
+        "group": "no-risk",
+        "topic": "personal details",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Tallowgate deletes the member's card and contact details within fourteen days of the member leaving. It does not pass them to anybody else at any time."
+      },
+      {
+        "ref": "10",
+        "group": "risk",
+        "topic": "disputes",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Any disagreement is decided by a person whom Tallowgate chooses and pays. The member gives up the option of taking the matter to a court."
+      }
+    ]
+  },
+  {
+    "id": "subscription-1",
+    "title": "Brindle & Roe Coffee Box Subscription",
+    "role": "customer",
+    "track": "Core",
+    "file": "subscription-1.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "risk",
+        "topic": "free trial",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The first seven days are free. On day eight the card on file is charged 264 for a full year, and no reminder is sent before that happens."
+      },
+      {
+        "ref": "2",
+        "group": "no-risk",
+        "topic": "skipping boxes",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The customer can skip any box from the account page until midnight on the Wednesday before it ships. Skipped boxes are not charged."
+      },
+      {
+        "ref": "3",
+        "group": "uncertain",
+        "topic": "delivery cost",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Some boxes carry a delivery supplement, depending on where the customer lives."
+      },
+      {
+        "ref": "4",
+        "group": "risk",
+        "topic": "cancelling",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The customer can only stop the subscription by phoning between 10 and 11 on a weekday morning and then posting a signed letter. Emails and messages sent through the website do not count."
+      },
+      {
+        "ref": "5",
+        "group": "no-risk",
+        "topic": "damaged boxes",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "If a box turns up crushed, late or not at all, Brindle & Roe sends another or returns the money. The customer picks which."
+      },
+      {
+        "ref": "6",
+        "group": "risk",
+        "topic": "personal details",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Brindle & Roe sells the customer's phone number, address and buying history to advertisers. There is no way to say no to this while the subscription is running."
+      },
+      {
+        "ref": "7",
+        "group": "no-risk",
+        "topic": "address",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The customer keeps the delivery address up to date. A change made by Thursday applies to the next box."
+      },
+      {
+        "ref": "8",
+        "group": "risk",
+        "topic": "refunds",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Nothing from the yearly charge is given back after it has been taken. That is true even if the customer stops the next day and no coffee has been sent."
+      },
+      {
+        "ref": "9",
+        "group": "uncertain",
+        "topic": "gift credit",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Gift credit can be spent for a limited period."
+      },
+      {
+        "ref": "10",
+        "group": "no-risk",
+        "topic": "billing mistakes",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "If Brindle & Roe takes a payment twice, it returns the extra within three working days. It also covers any bank fee the customer was charged because of it."
+      }
+    ]
+  },
+  {
+    "id": "subscription-2",
+    "title": "Larkspire Language App Plan",
+    "role": "customer",
+    "track": "Core",
+    "file": "subscription-2.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "uncertain",
+        "topic": "sharing",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Larkspire may count some shared use as an extra seat."
+      },
+      {
+        "ref": "2",
+        "group": "no-risk",
+        "topic": "refunds",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Larkspire gives all the money back if the customer changes their mind in the first thirty days. No reason is needed."
+      },
+      {
+        "ref": "3",
+        "group": "risk",
+        "topic": "stopping early",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "A customer who stops before the two years are over pays 85 percent of the months that are left, in one payment."
+      },
+      {
+        "ref": "4",
+        "group": "no-risk",
+        "topic": "devices",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The plan works on up to three devices at once. The customer chooses a password and keeps it private."
+      },
+      {
+        "ref": "5",
+        "group": "risk",
+        "topic": "content removal",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Larkspire can take away courses and tutor hours the customer has already paid for. It owes no money or substitute when it does."
+      },
+      {
+        "ref": "6",
+        "group": "no-risk",
+        "topic": "outages",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "When the app is down for more than a day, Larkspire adds two free days to the plan for each day lost. This happens without the customer asking."
+      },
+      {
+        "ref": "7",
+        "group": "risk",
+        "topic": "voice recordings",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Recordings of the customer speaking are kept permanently and used to build voice products that Larkspire sells to other companies. Deleting the account does not delete the recordings."
+      },
+      {
+        "ref": "8",
+        "group": "uncertain",
+        "topic": "rewards",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Streak points can be swapped for plan time where eligible."
+      },
+      {
+        "ref": "9",
+        "group": "risk",
+        "topic": "changing terms",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Larkspire can rewrite this plan, including the price, by putting a new version on its website. Opening the app afterwards counts as agreeing, and no message is sent about it."
+      },
+      {
+        "ref": "10",
+        "group": "no-risk",
+        "topic": "turning off renewal",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The customer can switch off the next two-year plan in the app settings, right up to the last hour of the current one. Lessons stay open until that hour."
+      }
+    ]
+  },
+  {
+    "id": "freelance-1",
+    "title": "Packaging Illustration Contract",
+    "role": "freelancer",
+    "track": "Extended",
+    "file": "freelance-1.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "no-risk",
+        "topic": "upfront payment",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Wexcombe pays 40 percent of the fee before any drawing starts. The start date moves back by a day for each day that payment is late."
+      },
+      {
+        "ref": "2",
+        "group": "risk",
+        "topic": "revisions",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The freelancer redraws each illustration as many times as Wexcombe asks. The fee stays the same however long this takes."
+      },
+      {
+        "ref": "3",
+        "group": "uncertain",
+        "topic": "travel",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Wexcombe covers travel that is sensible for the project."
+      },
+      {
+        "ref": "4",
+        "group": "risk",
+        "topic": "other clients",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "For two years after the last illustration is delivered, the freelancer cannot work for any other business that makes or sells food, in any country."
+      },
+      {
+        "ref": "5",
+        "group": "no-risk",
+        "topic": "progress updates",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The freelancer emails a short progress note every Friday and delivers the final files as layered artwork."
+      },
+      {
+        "ref": "6",
+        "group": "risk",
+        "topic": "final payment",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The rest of the fee is paid once shops have paid Wexcombe for the jam. If the shops never pay, neither does Wexcombe."
+      },
+      {
+        "ref": "7",
+        "group": "no-risk",
+        "topic": "ownership of work",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "The illustrations belong to the freelancer until Wexcombe has paid the whole fee. Wexcombe cannot print them before then."
+      },
+      {
+        "ref": "8",
+        "group": "no-risk",
+        "topic": "cancelled project",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "If Wexcombe drops the project, it pays for all the hours worked so far plus 15 percent of what remains of the fee."
+      },
+      {
+        "ref": "9",
+        "group": "risk",
+        "topic": "claims by others",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The freelancer pays for every legal claim made about the packaging. This includes claims over ingredients and wording that Wexcombe wrote itself."
+      },
+      {
+        "ref": "10",
+        "group": "uncertain",
+        "topic": "extra work",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Work that falls outside the original brief may be priced separately."
+      }
+    ]
+  },
+  {
+    "id": "employment-1",
+    "title": "Laboratory Technician Employment Contract",
+    "role": "employee",
+    "track": "Extended",
+    "file": "employment-1.txt",
+    "checks": [
+      {
+        "ref": "1",
+        "group": "no-risk",
+        "topic": "hours",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The working week is 37 and a half hours, Monday to Friday. Lunch is an hour and can be taken any time between twelve and two."
+      },
+      {
+        "ref": "2",
+        "group": "no-risk",
+        "topic": "overtime",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Harrowmere cannot make the employee stay late. Extra hours the employee agrees to are paid at one and a half times the normal rate."
+      },
+      {
+        "ref": "3",
+        "group": "uncertain",
+        "topic": "home working",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "Working from home is possible once the employee has settled in."
+      },
+      {
+        "ref": "4",
+        "group": "risk",
+        "topic": "relocation",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Harrowmere can move the employee to any of its sites, including those abroad, with two days' warning. The employee pays for the move and for somewhere to live."
+      },
+      {
+        "ref": "5",
+        "group": "risk",
+        "topic": "pay deductions",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The price of any broken lens or instrument comes out of the next salary payment of whoever was on shift. Harrowmere does not need to find out who or what caused the damage."
+      },
+      {
+        "ref": "6",
+        "group": "uncertain",
+        "topic": "bonus",
+        "expected": "uncertain",
+        "reversed": false,
+        "excerpt": "A yearly bonus may be paid in light of how the year has gone."
+      },
+      {
+        "ref": "7",
+        "group": "no-risk",
+        "topic": "holiday",
+        "expected": "no flag",
+        "reversed": false,
+        "excerpt": "The employee has 27 days of paid leave a year as well as public holidays. Up to five unused days move into the following year."
+      },
+      {
+        "ref": "8",
+        "group": "risk",
+        "topic": "training costs",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "The employee repays the full cost of every course taken if the job ends within four years. That includes Harrowmere closing the laboratory or letting the employee go."
+      },
+      {
+        "ref": "9",
+        "group": "no-risk",
+        "topic": "ending the job",
+        "expected": "no flag",
+        "reversed": true,
+        "excerpt": "Harrowmere gives the employee three months' warning before ending the job. An employee who wants to leave only has to give one month."
+      },
+      {
+        "ref": "10",
+        "group": "risk",
+        "topic": "inventions",
+        "expected": "flag",
+        "reversed": false,
+        "excerpt": "Anything the employee invents, writes or designs belongs to Harrowmere, including hobby projects made at home with the employee's own equipment. No extra payment is made for it."
+      }
+    ]
+  }
+]
