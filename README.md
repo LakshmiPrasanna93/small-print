@@ -110,7 +110,7 @@ How it got here:
 
 | Test | What it showed | What changed |
 | --- | --- | --- |
-| [Three rounds on the rules](#three-rounds-on-the-rules) | 6 of 10 risks at best on a new set, with one clause read backwards each time | Looked beyond patterns |
+| [Three rounds on the rules](#three-rounds-on-the-rules) | 7 of 10 risks at best on a new set, with one clause read backwards each time | Looked beyond patterns |
 | [Five local AI models](#trying-a-local-ai-model) | The best found 30 of 30 risks, but each read 3 to 5 clauses backwards | AI doesn't explain |
 | [AI that only points](evaluation/pointing/results.md) | 30 of 30 risky lines, and 5 of 18 harmless ones | Became the AI reading |
 | [20 whole agreements](evaluation/test-pack/results.md) | AI 21 of 23 risks; rules 11 of 23, with 3 read backwards | Fixed the 3, skipped headings, asked who the reader is |
@@ -149,7 +149,7 @@ Then I asked Qwen3 4B only to point to the lines worth reading, and quoted them 
 
 **This isn't legal advice.** It can miss a clause, it reads each line on its own so it can't notice when two conflict, and it doesn't know the law where you live. "No recognised risk patterns matched" does not mean the contract is safe. The intended scope is common English rental, gym and consumer subscription terms; other categories are exploratory. It does not read external documents.
 
-**Warranties and vendor contracts are still a gap.** They're part of why I built this, but the rules cover rental, gym and subscription terms, and the AI reading hasn't been tested on vendor contracts. In a quick check with made-up lines, the rules flagged 1 of 12 typical warranty conditions and 3 of 12 vendor contract lines. It misses wording such as "the warranty is void if repaired by anyone else" and "any change in design will be charged extra".
+**Warranties and vendor contracts are still a gap.** They're part of why I built this, but the rules cover rental, gym and subscription terms, and the AI reading has only been tried on a few made-up ones. In a quick check with made-up lines, the rules flagged 1 of 12 typical warranty conditions and 3 of 12 vendor contract lines. It misses wording such as "the warranty is void if repaired by anyone else" and "any change in design will be charged extra".
 
 For anything big, ask someone qualified.
 
@@ -172,7 +172,7 @@ The AI reading is in two files. `reader.js` holds the question, how a contract i
 1. Install Node 20.3 or later and [Ollama](https://ollama.com), then run `ollama pull qwen3:4b`.
 2. On Windows, open `local/Start Small Print.cmd`. Anywhere else, run `node local/server.js`.
 
-It serves the same page, to your own computer only. Allow about 14 seconds a line without a graphics card. Lines appear as they're read, and you can stop at any time. Nothing is saved or uploaded.
+It serves the same page, to your own computer only. Allow about 20 seconds a line without a graphics card. Lines appear as they're read, and you can stop at any time. Nothing is saved or uploaded.
 
 ## What I'd add next
 

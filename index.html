@@ -138,7 +138,7 @@ function drawAI() {
     html = `<h2>${loading?.cached || place.downloaded ? 'Opening the AI model' : 'Downloading the AI model'}</h2><progress value="${loading?.progress || 0}" max="1" aria-label="Model ready"></progress>
       <p class="small">${Math.round((loading?.progress || 0) * 100)}%. ${place.downloaded ? 'This can take a minute or two.' : 'This is about 2.3 GB and happens once. You can read the wording rules below meanwhile.'}</p>`;
   } else if (state === 'reading' || state === 'done') {
-    const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 14, left = Math.ceil(each * (all - done) / 60);
+    const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 20, left = Math.ceil(each * (all - done) / 60);
     html = `<h2>${picked.length ? `The AI picked out ${plural(picked.length, 'part')}` : state === 'reading' ? 'The AI is reading…' : 'The AI picked nothing out'}</h2>`;
     html += state === 'reading' ? `<progress value="${done}" max="${all || 1}" aria-label="Parts read"></progress><p class="small">${done} of ${all} parts read. ${left <= 1 ? 'About a minute left.' : `About ${left} minutes left.`}</p>`
       : `<p class="small">${done < all ? `Stopped after ${done} of ${all} parts. Parts with a dashed line weren’t read.` : `All ${all} parts were read.`}${failed.length ? ` ${plural(failed.length, 'part')} couldn’t be read.` : ''}${picked.length ? '' : ' That doesn’t mean the contract is safe.'} ${SCORE[place.where] || ''}</p>${done < all ? '<p><button id="start">Read it again</button></p>' : ''}`;
