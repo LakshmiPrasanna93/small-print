@@ -59,3 +59,28 @@ Counting only whether a check was highlighted at all, whatever was said about it
 - Some clauses appear in two agreements on purpose, so there are fewer distinct clauses than checks.
 - Only the plain text files were tested, not the PDFs.
 - The run stopped after 13 agreements when the laptop was nearly out of battery, and was resumed. Finished agreements weren't run again.
+
+## Rerun after the fixes
+
+Run on 2 January 2027, on commit `972424d`. **The fixes were made using this pack, so this only shows that the known cases changed.** The fair check is on [unseen agreements](../unseen-agreements/results.md).
+
+| Laptop version | First run | Rerun |
+| --- | --- | --- |
+| Core risky | 21 of 23 | 21 of 23 |
+| Core uncertain | 7 of 8 | 7 of 8 |
+| Core no risk (limit 2) | 5 of 17 | 5 of 17 |
+| Extended risky | 19 of 20 | 20 of 20 |
+| Extended uncertain | 4 of 4 | 4 of 4 |
+| Extended no risk | 1 of 8 | 1 of 8 |
+| Parts picked out | 93 of 212 | 86 of 212 |
+
+It still doesn't pass. Nine titles and headings it used to pick are now skipped, and choosing "freelancer" fixed the missed risk in the designer's contract. The core scores didn't change.
+
+| Rules, core | First run | Rerun |
+| --- | --- | --- |
+| Risks explained correctly | 11 of 23 | 11 of 23 |
+| Uncertain clauses recognised | 0 of 8 | 0 of 8 |
+| No-risk clauses given a wrong warning | 3 of 17 | 0 of 17 |
+| Reversed meanings | 3 | 0 |
+
+The three reversed meanings are fixed. The rules still miss more than half of the risks.

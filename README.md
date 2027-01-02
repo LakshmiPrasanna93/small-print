@@ -90,7 +90,7 @@ The regression tests only show that known cases still work. So I also set pass m
 - **What didn't.** It misses clauses that leave the answer open, such as "subject to fair use". It also told a tenant they must give notice when the clause said the landlord must.
 - **What I take from it.** Adding more wording helps, but each new set brings phrasing it hasn't seen. Passing probably needs something that works out who must do what, not a longer list of patterns.
 
-**These results are for earlier versions.** Since round 3, the tool also quotes the exception or condition in a line. That change hasn't been tested on unseen clauses.
+**The latest version hasn't passed either.** On [whole agreements it hadn't seen](evaluation/unseen-agreements/results.md), written in plain wording, the rules explained only 4 of 24 core risks. They gave no wrong warnings and read nothing backwards. The tenant's notice mistake above is fixed.
 
 The clauses were written with AI help, in sessions that hadn't opened the engine. That makes them held-out, not an outside review, and 20 clauses is too few to give an accuracy rate.
 
@@ -128,7 +128,7 @@ The laptop version asks Qwen3 4B, running in [Ollama](https://ollama.com), which
 2. On Windows, open `local/Start Small Print.cmd`. Anywhere else, run `node local/server.js`.
 
 - **It's slow.** Allow about 14 seconds a line on a laptop without a graphics card. Lines appear as they're read, and you can stop at any time.
-- **It hasn't passed my tests.** It rarely misses a risky line, but it also picks out some harmless ones. On [20 whole agreements](evaluation/test-pack/results.md) it picked out 21 of 23 risky checks and 5 of 17 harmless ones. I accepted that here, because an extra line to read costs less than a missed one.
+- **It hasn't passed my tests.** It rarely misses a risky line, but it also picks out some harmless ones. On [rental, membership and subscription agreements it hadn't seen](evaluation/unseen-agreements/results.md) it picked out all 24 risky clauses and 7 of 24 harmless ones, where my limit was 4. On [an earlier set of 20](evaluation/test-pack/results.md) it picked out 21 of 23 risky checks and 5 of 17 harmless ones. I accepted that here, because an extra line to read costs less than a missed one.
 - **It reads each part on its own,** so it can't notice when two clauses conflict.
 - **Nothing is saved or uploaded.** The page only answers to your own computer.
 
