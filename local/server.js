@@ -1,15 +1,16 @@
-// Small Print for your own laptop. Serves one page to this computer only, and asks a model in Ollama,
-// also on this computer, which lines are worth reading. The contract is never saved or logged.
+// Small Print for your own laptop. Serves the same page as the demo, to this computer only, and lets it use
+// a model in Ollama, also on this computer. The contract is never saved or logged.
 // Usage: node local/server.js [--no-open]
 const http = require('http'), fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
-const { parts } = require('./parts.js');
-const { ROLES, first, SCHEMAS, OPTIONS, parseLine } = require('./prompts.js');
+const { ROLES, SCHEMA, MAX_ANSWER, readAll } = require('../reader.js');
 
 const MODEL = 'qwen3:4b', MAX_BYTES = 1_000_000;
 const PORT = Number(process.env.PORT || 4317), OLLAMA = process.env.SMALL_PRINT_OLLAMA || 'http://127.0.0.1:11434';
 const WAIT = Number(process.env.SMALL_PRINT_WAIT || 45000); // a busy laptop can take over 20 seconds to answer
-const PAGE = path.join(__dirname, 'index.html');
+const OPTIONS = { temperature: 0, seed: 7, num_ctx: 4096, num_predict: MAX_ANSWER };
+const ROOT = path.join(__dirname, '..');
+const FILES = { '/': 'index.html', '/engine.js': 'engine.js', '/reader.js': 'reader.js', '/ai.js': 'ai.js' };
 
 async function ollama(url, body, signal) {
   const r = await fetch(OLLAMA + url, {
@@ -33,30 +34,12 @@ async function status() {
 }
 
 async function check(text, role, send, signal) {
-  const list = parts(text);
-  send({ type: 'start', parts: list });
   const thinks = ((await ollama('/api/show', { model: MODEL }, signal)).capabilities || []).includes('thinking');
-  const ask = async (prompt, format, line) => (await ollama('/api/chat', {
-    model: MODEL, stream: false, format, options: OPTIONS, keep_alive: '5m', ...(thinks ? { think: false } : {}),
-    messages: [{ role: 'system', content: prompt }, { role: 'user', content: `Line:\n${line}` }],
+  const ask = async (system, user) => (await ollama('/api/chat', {
+    model: MODEL, stream: false, format: SCHEMA, options: OPTIONS, keep_alive: '5m', ...(thinks ? { think: false } : {}),
+    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
   }, signal)).message.content;
-  let failures = 0;
-  for (const [i, p] of list.entries()) {
-    if (p.heading) { send({ type: 'part', i, point: false, seconds: 0 }); continue; }
-    const started = Date.now(), line = text.slice(p.start, p.end).replace(/\s*\n\s*/g, ' ');
-    let point = null;
-    try {
-      const answer = parseLine(await ask(first(role), SCHEMAS.line, line));
-      if (answer) point = answer.point === 'yes';
-      failures = 0;
-    } catch (e) {
-      if (signal.aborted) return;
-      if (++failures === 3) throw new Error('The model stopped answering.');
-    }
-    // Only yes, no or unread goes to the page. The model's own words are dropped here.
-    send({ type: 'part', i, point, seconds: (Date.now() - started) / 1000 });
-  }
-  send({ type: 'done' });
+  await readAll({ text, role, ask, send, signal });
 }
 
 // Other websites open in the browser must not be able to use this server.
@@ -81,11 +64,12 @@ function createServer() {
     const json = (code, o) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
     res.setHeader('cache-control', 'no-store');
     if (!allowed(req, server.address().port)) return json(403, { message: 'Not allowed.' });
-    if (req.method === 'GET' && req.url === '/') {
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" });
-      return res.end(fs.readFileSync(PAGE, 'utf8').replace('<!--roles-->', Object.entries(ROLES).map(([id, r]) => `<option value="${id}">${r.label}</option>`).join('')));
+    if (req.method === 'GET' && Object.hasOwn(FILES, req.url)) {
+      const file = FILES[req.url];
+      res.writeHead(200, { 'content-type': `text/${file.endsWith('.html') ? 'html' : 'javascript'}; charset=utf-8`, 'content-security-policy': "frame-ancestors 'none'", 'x-content-type-options': 'nosniff' });
+      return res.end(fs.readFileSync(path.join(ROOT, file)));
     }
-    if (req.method === 'GET' && req.url === '/status') return json(200, await status());
+    if (req.method === 'GET' && req.url === '/status') return json(200, { app: 'small-print', ...(await status()) });
     if (req.method === 'POST' && req.url === '/check' && req.headers['content-type'] === 'application/json') {
       let text, role;
       try { ({ text, role = 'customer' } = JSON.parse(await readBody(req))); } catch (e) { return json(400, { message: e.message === 'That text is too long.' ? e.message : 'The text could not be read.' }); }
